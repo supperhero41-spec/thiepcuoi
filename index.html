@@ -1095,7 +1095,7 @@
       },
 
       // Link Web App từ Google Apps Script (Dán link thật của bạn vào đây)
-      googleScriptUrl: "",
+      googleScriptUrl: "https://script.google.com/macros/s/AKfycbxtAFPIy_w1D5nezZ33BjWbNX0PXx40T_zHIkP7SaFRrU88Ysp0dToJPAfmP1VN1cm5jw/exec",
 
       // Nhạc nền: Đã bật bài "50 Năm Về Sau" (assets/audio/50-nam-ve-sau.mp3)
       musicTitle: "50 Năm Về Sau",
@@ -1494,6 +1494,16 @@
     const GUESTBOOK_STORAGE_KEY = "tp_wedding_guestbook_v1";
     const GUESTBOOK_LIKES_KEY = "tp_wedding_guestbook_likes_v1";
     let guestbookExpanded = false;
+    let remoteGuestbookEntries = [];
+
+    function isGoogleScriptConfigured() {
+      const url = (WEDDING_CONFIG.googleScriptUrl || "").trim();
+      return Boolean(url && !url.includes("YOUR_SCRIPT_ID"));
+    }
+
+    function getGuestbookEntryKey(entry) {
+      return `${String(entry?.name || "").trim().toLowerCase()}||${String(entry?.wish || "").trim().toLowerCase()}`;
+    }
 
     function loadGuestbookLikes() {
       try {
@@ -1546,7 +1556,64 @@
       } catch (err) {
         console.warn("Guestbook read skipped:", err);
       }
-      return [...saved, ...WEDDING_CONFIG.starterWishes];
+
+      const merged = [];
+      const seen = new Set();
+      [...saved, ...remoteGuestbookEntries, ...WEDDING_CONFIG.starterWishes].forEach((entry) => {
+        if (!entry || !String(entry.wish || "").trim()) return;
+        const key = getGuestbookEntryKey(entry);
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push(entry);
+      });
+      return merged;
+    }
+
+    async function fetchRemoteGuestbook() {
+      if (!isGoogleScriptConfigured()) return;
+
+      const baseUrl = (WEDDING_CONFIG.googleScriptUrl || "").trim();
+      const separator = baseUrl.includes("?") ? "&" : "?";
+      const endpoint = `${baseUrl}${separator}limit=50&t=${Date.now()}`;
+
+      try {
+        const res = await fetch(endpoint, { method: "GET", redirect: "follow" });
+        if (!res.ok) return;
+
+        const data = await res.json();
+        if (!data || !Array.isArray(data.wishes)) return;
+
+        remoteGuestbookEntries = data.wishes
+          .filter((item) => item && String(item.name || "").trim() && String(item.wish || "").trim())
+          .map((item, idx) => ({
+            id: String(item.id || `sheet-${idx}`),
+            name: String(item.name).trim(),
+            wish: String(item.wish).trim(),
+            tag: String(item.tag || "Gửi lời chúc"),
+            date: String(item.date || ""),
+            likes: Number(item.likes) || 0
+          }));
+
+        try {
+          const raw = localStorage.getItem(GUESTBOOK_STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            if (Array.isArray(saved) && saved.length) {
+              const remoteKeys = new Set(remoteGuestbookEntries.map(getGuestbookEntryKey));
+              const remaining = saved.filter((item) => !remoteKeys.has(getGuestbookEntryKey(item)));
+              if (remaining.length !== saved.length) {
+                localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(remaining));
+              }
+            }
+          }
+        } catch (storageErr) {
+          console.warn("Guestbook cache cleanup skipped:", storageErr);
+        }
+
+        renderGuestbook();
+      } catch (err) {
+        console.warn("Guestbook sync skipped:", err);
+      }
     }
 
     function addGuestbookEntry(name, wish, attend) {
@@ -1799,19 +1866,17 @@
     }
 
     async function submitRSVP(payload) {
-      const url = (WEDDING_CONFIG.googleScriptUrl || "").trim();
-      const isConfigured = url && !url.includes("YOUR_SCRIPT_ID");
-
-      if (!isConfigured) {
+      if (!isGoogleScriptConfigured()) {
         console.info("[Wedding RSVP Demo] Chưa cấu hình googleScriptUrl — đang mô phỏng gửi dữ liệu:", payload);
         await new Promise((resolve) => setTimeout(resolve, 650));
         return { demo: true };
       }
 
+      const url = (WEDDING_CONFIG.googleScriptUrl || "").trim();
       await fetch(url, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
       return { demo: false };
@@ -1833,6 +1898,7 @@
 
       renderGuestbook();
       initGuestbookControls();
+      fetchRemoteGuestbook();
 
       document.querySelectorAll(".wish-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
@@ -1883,6 +1949,11 @@
           await submitRSVP({ name, attend, guests, wish });
           if (wish) {
             addGuestbookEntry(name, wish, attend);
+            if (isGoogleScriptConfigured()) {
+              setTimeout(() => {
+                fetchRemoteGuestbook();
+              }, 1800);
+            }
           }
           form.classList.add("hidden");
           successBox.classList.remove("hidden");

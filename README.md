@@ -57,10 +57,12 @@ Mở file `index.html`, tìm đến `const WEDDING_CONFIG = { ... }` ở đầu 
 
 ---
 
-## 4. Kết nối Form RSVP với Google Sheets
+## 4. Kết nối Form RSVP & Đồng bộ Sổ Lưu Bút với Google Sheets
+
+File `google-apps-script.gs` hỗ trợ đồng thời **lưu RSVP (`doPost`)** (ghi đúng `SoNguoi = 0` khi khách báo không thể tham dự, chống xung đột ghi đồng thời) và **tự động đồng bộ lời chúc (`doGet`)** về Sổ Lưu Bút trên website cho tất cả khách mời cùng xem. Script cũng tự động tạo tab `RSVP` và dòng tiêu đề nếu bạn chưa tạo sẵn.
 
 1. Tạo một **Google Sheets** mới với 2 tab:
-   - **Tab `RSVP`**: Hàng 1 điền 5 cột:
+   - **Tab `RSVP`**: Hàng 1 điền 5 cột *(hoặc để script tự tạo ở lần gửi đầu tiên)*:
      `Timestamp` | `TenKhach` | `ThamDu` | `SoNguoi` | `LoiChuc`
    - **Tab `KhachMoi`**:
      - Cột A (`A2`, `A3`...): Nhập tên từng khách mời (VD: `Anh Minh & Gia đình`).
