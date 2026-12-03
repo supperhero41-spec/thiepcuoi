@@ -528,14 +528,6 @@
             <span>Google Calendar</span>
           </a>
         </div>
-
-        <button
-          id="btn-ics"
-          type="button"
-          class="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-taupe hover:text-charcoal underline underline-offset-4 decoration-olive/30 transition-colors"
-        >
-          <span>Tải file lịch nhắc hẹn (.ics cho iPhone / Outlook)</span>
-        </button>
       </div>
 
       <p class="reveal-up mt-7 max-w-[430px] mx-auto text-[13.5px] leading-[1.8] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
@@ -2028,7 +2020,7 @@
       const btn = document.getElementById("btn-audio");
       const label = document.getElementById("audio-label");
       const audioEl = document.getElementById("bg-music");
-      audioEl.volume = 0.65;
+      audioEl.volume = 0;
 
       const songTitle = WEDDING_CONFIG.musicTitle || "Nhạc nền";
       const configuredMp3 = (WEDDING_CONFIG.musicUrl || "").trim();
@@ -2045,7 +2037,29 @@
       let masterGain = null;
       let synthBus = null;
       let synthTimer = null;
+      let fadeTimer = null;
       let step = 0;
+
+      function cancelVolumeFade() {
+        if (fadeTimer) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+        }
+      }
+
+      function fadeInAudio(durationMs = 10000) {
+        cancelVolumeFade();
+        try { audioEl.volume = 0; } catch (e) {}
+        const startTime = performance.now();
+        fadeTimer = setInterval(() => {
+          const elapsed = performance.now() - startTime;
+          const progress = Math.min(1, elapsed / durationMs);
+          try { audioEl.volume = Number(progress.toFixed(3)); } catch (e) {}
+          if (progress >= 1) {
+            cancelVolumeFade();
+          }
+        }, 50);
+      }
 
       // 16-bar Canon in D (D - A - Bm - F#m - G - D - G - A), 2 eighth-note steps per chord beat
       const NOTE = {
@@ -2230,10 +2244,13 @@
         if (mp3) {
           if (!audioEl.src) audioEl.src = mp3;
           try {
+            try { audioEl.volume = 0; } catch (e) {}
             await audioEl.play();
+            fadeInAudio(10000);
             setPlayingUI(true);
             return;
           } catch (err) {
+            cancelVolumeFade();
             console.warn("Không thể phát file MP3, chuyển sang giai điệu piano Canon in D:", err);
           }
         }
@@ -2253,6 +2270,7 @@
       }
 
       function stop() {
+        cancelVolumeFade();
         audioEl.pause();
         stopSynth();
         setPlayingUI(false);
@@ -2393,8 +2411,6 @@
       initEnvelopeOverlay(audioController);
       initScrollReveal();
       initScrollMotion();
-
-      document.getElementById("btn-ics").addEventListener("click", downloadIcsFile);
     });
   </script>
 </body>
