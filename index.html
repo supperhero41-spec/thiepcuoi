@@ -477,70 +477,16 @@
             <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5">Quý Nữ</p>
           </div>
         </div>
-        <p class="reveal-up mt-5 text-[13.5px] leading-[1.8] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
-          Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== 3. LỊCH THÁNG KOREAN EDITORIAL & ĐỒNG HỒ ĐẾM NGƯỢC ==================== -->
-    <section id="countdown" class="mx-3 rounded-[32px] px-4 sm:px-5 py-14 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
-      <div class="reveal-up">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Đánh dấu ngày trọng đại</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Tháng 01 · 2027</h2>
-        <p class="mt-1 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
-      </div>
-
-      <!-- Minimalist Korean Monthly Calendar Card -->
-      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-6 mx-auto max-w-[360px] bg-ivory/95 border border-olive/15 px-5 py-6 rounded-[24px]">
-        <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 pb-2.5 border-b border-olive/12 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
-          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="text-olive">CN</span>
-        </div>
-        <div id="calendar-days" class="mt-3 grid grid-cols-7 gap-y-2 gap-x-1 text-[13px] tabular-nums">
-          <!-- Rendered dynamically by initWeddingCalendar() -->
-        </div>
-      </div>
-
-      <!-- Live Countdown Strip (4 Independent Soft Cards) -->
-      <div id="countdown-grid" class="reveal-scale mt-6 grid grid-cols-4 gap-2.5 sm:gap-3" style="--reveal-delay: 90ms;">
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 0ms;">
-          <div id="cd-days" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Ngày</div>
-        </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 70ms;">
-          <div id="cd-hours" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giờ</div>
-        </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 140ms;">
-          <div id="cd-minutes" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Phút</div>
-        </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 210ms;">
-          <div id="cd-seconds" class="font-serif text-[32px] sm:text-[38px] leading-none text-olive tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giây</div>
-        </div>
-      </div>
-
-      <p id="countdown-done" class="hidden mt-6 font-serif italic text-[22px] text-olive">
-        Hôm nay là ngày trọng đại của chúng tôi! Hẹn gặp Quý khách tại buổi tiệc.
-      </p>
-    </section>
-
-    <!-- ==================== 4. LỊCH TRÌNH HÔN LỄ (VERTICAL TIMELINE) & ĐỊA ĐIỂM ==================== -->
-    <section id="events" class="px-6 py-14 text-center">
-      <div class="reveal-up">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Thời gian &amp; Địa điểm</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Lịch Trình Hôn Lễ</h2>
       </div>
 
       <!-- Solar & Lunar Date Strip -->
-      <div class="reveal-scale mt-5 inline-block bg-cream/80 border border-olive/15 rounded-full px-7 py-3 shadow-[0_6px_18px_rgba(36,38,32,0.03)]" style="--reveal-delay: 80ms;">
+      <div class="reveal-scale mt-7 inline-block bg-cream/80 border border-olive/15 rounded-full px-7 py-3 shadow-[0_6px_18px_rgba(36,38,32,0.03)]" style="--reveal-delay: 80ms;">
         <p class="text-[13px] font-medium tracking-[0.12em] uppercase text-charcoal" data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</p>
         <p class="mt-1 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
       </div>
 
       <!-- Editorial Vertical Timeline -->
-      <div class="mt-9 relative pl-7 text-left">
+      <div class="mt-8 relative pl-7 text-left">
         <div aria-hidden="true" class="absolute left-[11px] top-4 bottom-4 w-px bg-olive/25"></div>
         <div id="events-list" class="space-y-5">
           <!-- Hydrated dynamically from WEDDING_CONFIG.events -->
@@ -591,9 +537,56 @@
           <span>Tải file lịch nhắc hẹn (.ics cho iPhone / Outlook)</span>
         </button>
       </div>
+
+      <p class="reveal-up mt-7 max-w-[430px] mx-auto text-[13.5px] leading-[1.8] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
+        Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!
+      </p>
     </section>
 
-    <div class="section-divider px-6" aria-hidden="true">
+    <!-- ==================== 3. LỊCH THÁNG KOREAN EDITORIAL & ĐỒNG HỒ ĐẾM NGƯỢC ==================== -->
+    <section id="countdown" class="mx-3 rounded-[32px] px-4 sm:px-5 py-14 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
+      <div class="reveal-up">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Đánh dấu ngày trọng đại</p>
+        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Tháng 01 · 2027</h2>
+        <p class="mt-1 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
+      </div>
+
+      <!-- Minimalist Korean Monthly Calendar Card -->
+      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-6 mx-auto max-w-[360px] bg-ivory/95 border border-olive/15 px-5 py-6 rounded-[24px]">
+        <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 pb-2.5 border-b border-olive/12 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="text-olive">CN</span>
+        </div>
+        <div id="calendar-days" class="mt-3 grid grid-cols-7 gap-y-2 gap-x-1 text-[13px] tabular-nums">
+          <!-- Rendered dynamically by initWeddingCalendar() -->
+        </div>
+      </div>
+
+      <!-- Live Countdown Strip (4 Independent Soft Cards) -->
+      <div id="countdown-grid" class="reveal-scale mt-6 grid grid-cols-4 gap-2.5 sm:gap-3" style="--reveal-delay: 90ms;">
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 0ms;">
+          <div id="cd-days" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Ngày</div>
+        </div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 70ms;">
+          <div id="cd-hours" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giờ</div>
+        </div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 140ms;">
+          <div id="cd-minutes" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Phút</div>
+        </div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 210ms;">
+          <div id="cd-seconds" class="font-serif text-[32px] sm:text-[38px] leading-none text-olive tabular-nums">00</div>
+          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giây</div>
+        </div>
+      </div>
+
+      <p id="countdown-done" class="hidden mt-6 font-serif italic text-[22px] text-olive">
+        Hôm nay là ngày trọng đại của chúng tôi! Hẹn gặp Quý khách tại buổi tiệc.
+      </p>
+    </section>
+
+    <div class="section-divider px-6 mt-12" aria-hidden="true">
       <svg class="w-5 h-5 text-olive/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M5 19C9 14 14 9 19 5" stroke-linecap="round" />
         <path d="M10 14C8 12 8 9 10 8C12 10 12 12 10 14Z" />
