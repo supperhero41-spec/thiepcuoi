@@ -1078,10 +1078,9 @@
       // Link Web App từ Google Apps Script (Dán link thật của bạn vào đây)
       googleScriptUrl: "",
 
-      // Nhạc nền: Chép file 50-nam-ve-sau.mp3 vào assets/audio/ rồi mở ghi chú dòng musicUrl bên dưới
+      // Nhạc nền: Đã bật bài "50 Năm Về Sau" (assets/audio/50-nam-ve-sau.mp3)
       musicTitle: "50 Năm Về Sau",
-      // musicUrl: "./assets/audio/50-nam-ve-sau.mp3",
-      musicUrl: ""
+      musicUrl: "./assets/audio/50-nam-ve-sau.mp3"
     };
 
     /* =========================================================================
@@ -1983,7 +1982,12 @@
       audioEl.volume = 0.65;
 
       const songTitle = WEDDING_CONFIG.musicTitle || "Nhạc nền";
-      btn.title = (WEDDING_CONFIG.musicUrl || "").trim()
+      const configuredMp3 = (WEDDING_CONFIG.musicUrl || "").trim();
+      if (configuredMp3) {
+        audioEl.src = configuredMp3;
+        audioEl.preload = "metadata";
+      }
+      btn.title = configuredMp3
         ? `Bật / Tắt nhạc: ${songTitle}`
         : `Bật / Tắt nhạc nền · Piano Canon in D (thêm 50-nam-ve-sau.mp3 để phát ${songTitle})`;
 
