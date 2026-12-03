@@ -230,6 +230,18 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #E8E7DC; }
     ::-webkit-scrollbar-thumb { background: #C2C0AE; border-radius: 9999px; }
+
+    /* Hide scrollbar for horizontal Postcard Carousel */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle heart pop animation on Guestbook postcards */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-olive/20 selection:text-charcoal overflow-hidden">
@@ -632,9 +644,32 @@
           </select>
         </div>
 
-        <!-- Wishes -->
+        <!-- Wishes + Quick Suggestion Chips -->
         <div>
           <label for="rsvp-wish" class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-2">Lời chúc gửi Cô Dâu &amp; Chú Rể</label>
+          <div class="flex flex-wrap gap-1.5 mb-2.5" aria-label="Gợi ý lời chúc nhanh">
+            <button
+              type="button"
+              data-wish-preset="Chúc Công Trạng &amp; Kim Phụng trăm năm hạnh phúc, mãi luôn yêu thương và trân trọng nhau như ngày đầu!"
+              class="wish-chip text-[11px] px-2.5 py-1 rounded-full border border-olive/30 bg-ivory text-taupe hover:border-olive hover:text-charcoal hover:bg-cream transition-colors"
+            >
+              Trăm năm hạnh phúc ✨
+            </button>
+            <button
+              type="button"
+              data-wish-preset="Chúc đôi bạn trẻ mãi nắm tay nhau thật chặt, cùng nhau đi qua mọi chặng đường bình yên phía trước!"
+              class="wish-chip text-[11px] px-2.5 py-1 rounded-full border border-olive/30 bg-ivory text-taupe hover:border-olive hover:text-charcoal hover:bg-cream transition-colors"
+            >
+              Mãi nắm tay nhau thật chặt 🌿
+            </button>
+            <button
+              type="button"
+              data-wish-preset="Chúc mừng ngày trọng đại của hai em! Mong gia đình nhỏ luôn rộn rã tiếng cười và sớm đón tin vui nhé!"
+              class="wish-chip text-[11px] px-2.5 py-1 rounded-full border border-olive/30 bg-ivory text-taupe hover:border-olive hover:text-charcoal hover:bg-cream transition-colors"
+            >
+              Sớm đón tin vui nhé 🤍
+            </button>
+          </div>
           <textarea
             id="rsvp-wish"
             name="wish"
@@ -679,14 +714,61 @@
         </button>
       </div>
 
-      <!-- Digital Guestbook Wall (Sổ Lưu Bút Lời Chúc) -->
-      <div class="reveal-up mt-11 pt-8 border-t border-line" style="--reveal-delay: 120ms;">
-        <div class="flex items-center justify-between mb-4">
-          <p class="text-[11px] uppercase tracking-[0.24em] text-olive font-semibold">Sổ Lưu Bút Lời Chúc</p>
-          <span id="guestbook-count" class="text-[11px] text-taupe">3 lời chúc</span>
+      <!-- Digital Guestbook Postcard Deck (Sổ Lưu Bút Lời Chúc) -->
+      <div id="guestbook-section" class="reveal-up mt-12 pt-9 border-t border-line" style="--reveal-delay: 120ms;">
+        <div class="flex items-end justify-between gap-3 mb-5">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.26em] text-olive font-semibold">Sổ Lưu Bút</p>
+            <h3 class="mt-1 font-serif text-[25px] text-charcoal leading-none">Lời Chúc Yêu Thương</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="guestbook-count" class="text-[11px] text-taupe bg-ivory border border-line px-2.5 py-1 rounded-full">3 lời chúc</span>
+            <button
+              id="btn-guestbook-view"
+              type="button"
+              aria-expanded="false"
+              class="text-[11px] uppercase tracking-[0.14em] text-olive hover:text-charcoal border border-olive/30 bg-ivory px-3 py-1 rounded-full transition-colors"
+            >
+              Xem tất cả
+            </button>
+          </div>
         </div>
-        <div id="guestbook-list" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-          <!-- Rendered by initGuestbook() -->
+
+        <!-- Postcard Carousel / Wall Container -->
+        <div
+          id="guestbook-list"
+          class="no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth"
+        >
+          <!-- Rendered by renderGuestbook() -->
+        </div>
+
+        <!-- Carousel Navigation & Dots -->
+        <div id="guestbook-nav" class="mt-4 flex items-center justify-between gap-3">
+          <button
+            id="gb-prev"
+            type="button"
+            aria-label="Lời chúc trước"
+            class="w-8 h-8 rounded-full border border-line bg-ivory text-taupe hover:text-charcoal hover:border-olive flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+
+          <div id="gb-dots" class="flex items-center justify-center gap-1.5" aria-label="Chọn bưu thiếp lời chúc">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <button
+            id="gb-next"
+            type="button"
+            aria-label="Lời chúc tiếp theo"
+            class="w-8 h-8 rounded-full border border-line bg-ivory text-taupe hover:text-charcoal hover:border-olive flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -970,11 +1052,11 @@
         { src: "./assets/images/gallery-12.jpg?v=2", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
       ],
 
-      // Lời chúc mẫu cho Sổ Lưu Bút
+      // Lời chúc mẫu cho Sổ Lưu Bút (Dạng bưu thiếp)
       starterWishes: [
-        { name: "Gia đình Bác Tư", wish: "Chúc hai cháu Công Trạng & Kim Phụng trăm năm hạnh phúc, thuận hòa và viên mãn!", tag: "Tham dự" },
-        { name: "Hội bạn thân Đại học", wish: "Cuối cùng ngày vui cũng tới! Chúc đôi bạn trẻ mãi giữ nụ cười rạng rỡ như hôm nay.", tag: "Tham dự" },
-        { name: "Chị Lan & Anh Tuấn", wish: "Gửi ngàn lời chúc phúc đến hai em, mong hành trình mới luôn ngập tràn yêu thương.", tag: "Gửi lời chúc" }
+        { id: "starter-1", name: "Gia đình Bác Tư", wish: "Chúc hai cháu Công Trạng & Kim Phụng trăm năm hạnh phúc, thuận hòa và viên mãn!", tag: "Sẽ tham dự", date: "02.12.2026", likes: 12 },
+        { id: "starter-2", name: "Hội bạn thân Đại học", wish: "Cuối cùng ngày vui cũng tới! Chúc đôi bạn trẻ mãi giữ nụ cười rạng rỡ như hôm nay.", tag: "Sẽ tham dự", date: "03.12.2026", likes: 9 },
+        { id: "starter-3", name: "Chị Lan & Anh Tuấn", wish: "Gửi ngàn lời chúc phúc đến hai em, mong hành trình mới luôn ngập tràn yêu thương.", tag: "Gửi lời chúc", date: "03.12.2026", likes: 7 }
       ],
 
       // Thông tin mừng cưới (Cập nhật tên ngân hàng, STK thật & thay ảnh qr-groom.png / qr-bride.png)
@@ -996,7 +1078,9 @@
       // Link Web App từ Google Apps Script (Dán link thật của bạn vào đây)
       googleScriptUrl: "",
 
-      // Đường dẫn nhạc nền (.mp3). Nếu để trống sẽ phát giai điệu piano nhẹ nhàng mặc định
+      // Nhạc nền: Chép file 50-nam-ve-sau.mp3 vào assets/audio/ rồi mở ghi chú dòng musicUrl bên dưới
+      musicTitle: "50 Năm Về Sau",
+      // musicUrl: "./assets/audio/50-nam-ve-sau.mp3",
       musicUrl: ""
     };
 
@@ -1383,9 +1467,51 @@
     }
 
     /* =========================================================================
-       6. RSVP SUBMISSION TO GOOGLE SHEETS + LIVE GUESTBOOK
+       6. RSVP SUBMISSION TO GOOGLE SHEETS + POSTCARD GUESTBOOK
        ========================================================================= */
     const GUESTBOOK_STORAGE_KEY = "tp_wedding_guestbook_v1";
+    const GUESTBOOK_LIKES_KEY = "tp_wedding_guestbook_likes_v1";
+    let guestbookExpanded = false;
+
+    function loadGuestbookLikes() {
+      try {
+        const raw = localStorage.getItem(GUESTBOOK_LIKES_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function toggleGuestbookLike(id, baseLikes, btnEl, iconEl, countEl) {
+      const likesMap = loadGuestbookLikes();
+      const currentlyLiked = Boolean(likesMap[id]);
+      likesMap[id] = !currentlyLiked;
+      try {
+        localStorage.setItem(GUESTBOOK_LIKES_KEY, JSON.stringify(likesMap));
+      } catch (err) {
+        console.warn("Guestbook like save skipped:", err);
+      }
+
+      const likedNow = !currentlyLiked;
+      const total = (Number(baseLikes) || 0) + (likedNow ? 1 : 0);
+      iconEl.textContent = likedNow ? "♥" : "♡";
+      countEl.textContent = String(total);
+
+      btnEl.classList.toggle("text-olive", likedNow);
+      btnEl.classList.toggle("border-olive/40", likedNow);
+      btnEl.classList.toggle("bg-cream", likedNow);
+      btnEl.classList.toggle("text-taupe", !likedNow);
+      btnEl.classList.toggle("border-line", !likedNow);
+      btnEl.classList.toggle("bg-ivory", !likedNow);
+      btnEl.setAttribute("aria-pressed", String(likedNow));
+
+      if (likedNow) {
+        iconEl.classList.remove("heart-pop");
+        void iconEl.offsetWidth;
+        iconEl.classList.add("heart-pop");
+      }
+    }
 
     function loadGuestbookEntries() {
       let saved = [];
@@ -1403,50 +1529,250 @@
 
     function addGuestbookEntry(name, wish, attend) {
       if (!wish) return;
+      const newEntry = {
+        id: `guest-${Date.now()}`,
+        name,
+        wish,
+        tag: attend === "Có tham dự" ? "Sẽ tham dự" : "Gửi lời chúc",
+        date: "Vừa gửi",
+        likes: 1,
+        isNew: true
+      };
       try {
         const raw = localStorage.getItem(GUESTBOOK_STORAGE_KEY);
         const existing = raw ? JSON.parse(raw) : [];
-        const updated = [{ name, wish, tag: attend === "Có tham dự" ? "Tham dự" : "Gửi lời chúc" }, ...(Array.isArray(existing) ? existing : [])].slice(0, 20);
+        const updated = [newEntry, ...(Array.isArray(existing) ? existing : [])].slice(0, 20);
         localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(updated));
       } catch (err) {
         console.warn("Guestbook write skipped:", err);
       }
       renderGuestbook();
+      const listEl = document.getElementById("guestbook-list");
+      if (listEl && !guestbookExpanded) {
+        listEl.scrollTo({ left: 0, behavior: "smooth" });
+      }
+    }
+
+    function syncGuestbookDots() {
+      const listEl = document.getElementById("guestbook-list");
+      const dotsEl = document.getElementById("gb-dots");
+      if (!listEl || !dotsEl || guestbookExpanded) return;
+
+      const cards = listEl.querySelectorAll("[data-postcard]");
+      if (!cards.length) return;
+
+      const listCenter = listEl.scrollLeft + listEl.clientWidth / 2;
+      let activeIdx = 0;
+      let minDist = Infinity;
+
+      cards.forEach((card, i) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - listCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          activeIdx = i;
+        }
+      });
+
+      dotsEl.querySelectorAll("button").forEach((dot, i) => {
+        const active = i === activeIdx;
+        dot.className = active
+          ? "h-1.5 w-5 rounded-full bg-olive transition-all duration-300"
+          : "h-1.5 w-1.5 rounded-full bg-olive/25 hover:bg-olive/50 transition-all duration-300";
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
     }
 
     function renderGuestbook() {
       const listEl = document.getElementById("guestbook-list");
       const countEl = document.getElementById("guestbook-count");
+      const dotsEl = document.getElementById("gb-dots");
+      const navEl = document.getElementById("guestbook-nav");
       if (!listEl) return;
 
       const entries = loadGuestbookEntries();
+      const likesMap = loadGuestbookLikes();
       countEl.textContent = `${entries.length} lời chúc`;
+
+      listEl.className = guestbookExpanded
+        ? "grid grid-cols-1 gap-3.5"
+        : "no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth";
+
+      if (navEl) {
+        navEl.classList.toggle("hidden", guestbookExpanded);
+      }
+
       listEl.innerHTML = "";
+      if (dotsEl) dotsEl.innerHTML = "";
 
-      entries.forEach((entry) => {
-        const card = document.createElement("div");
-        card.className = "bg-ivory border border-line px-4 py-3.5 rounded-sm";
+      entries.forEach((entry, idx) => {
+        const entryId = entry.id || `entry-${idx}`;
+        const baseLikes = Number(entry.likes) || 0;
+        const liked = Boolean(likesMap[entryId]);
+        const initial = (entry.name || "K").trim().charAt(0).toUpperCase();
+        const isAttending = (entry.tag || "").includes("tham dự");
 
+        const card = document.createElement("article");
+        card.setAttribute("data-postcard", String(idx));
+        card.className = `${
+          guestbookExpanded ? "w-full" : "w-[86%] sm:w-[82%] shrink-0 snap-center"
+        } relative overflow-hidden bg-ivory border border-olive/20 shadow-[0_8px_26px_rgba(36,38,32,0.06)] rounded-sm p-5 pl-6 flex flex-col justify-between min-h-[196px]`;
+
+        // Left vertical olive stationery bar
+        const spine = document.createElement("span");
+        spine.setAttribute("aria-hidden", "true");
+        spine.className = "absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-olive via-sage to-champagne";
+        card.appendChild(spine);
+
+        // Faint postage-stamp monogram top-right
+        const stamp = document.createElement("span");
+        stamp.setAttribute("aria-hidden", "true");
+        stamp.className = "absolute top-3.5 right-4 text-[9px] uppercase tracking-[0.2em] text-olive/45 border border-olive/20 px-2 py-0.5 rounded-[2px] font-serif";
+        stamp.textContent = "T&P · 09.01";
+        card.appendChild(stamp);
+
+        // Header: Avatar + Name + Tag
         const header = document.createElement("div");
-        header.className = "flex items-center justify-between gap-2";
+        header.className = "flex items-center gap-3 pr-20";
+
+        const avatar = document.createElement("div");
+        avatar.className = "w-9 h-9 rounded-full bg-cream border border-olive/25 text-olive font-serif text-[16px] font-semibold flex items-center justify-center shrink-0";
+        avatar.textContent = initial;
+
+        const meta = document.createElement("div");
+        meta.className = "min-w-0";
+
+        const authorRow = document.createElement("div");
+        authorRow.className = "flex items-center gap-1.5 flex-wrap";
 
         const author = document.createElement("p");
-        author.className = "text-[12.5px] font-medium text-charcoal";
+        author.className = "text-[13.5px] font-medium text-charcoal truncate";
         author.textContent = entry.name;
+        authorRow.appendChild(author);
 
-        const badge = document.createElement("span");
-        badge.className = "text-[10px] uppercase tracking-[0.14em] text-olive bg-cream px-2 py-0.5 rounded-full border border-line";
-        badge.textContent = entry.tag || "Lời chúc";
+        if (entry.isNew) {
+          const newPill = document.createElement("span");
+          newPill.className = "text-[9px] uppercase tracking-[0.14em] bg-olive text-ivory px-1.5 py-0.5 rounded-full";
+          newPill.textContent = "Mới gửi";
+          authorRow.appendChild(newPill);
+        }
+
+        const subRow = document.createElement("p");
+        subRow.className = "mt-0.5 text-[10.5px] tracking-[0.08em] text-taupe flex items-center gap-1.5";
+        const dot = document.createElement("span");
+        dot.className = `inline-block w-1.5 h-1.5 rounded-full ${isAttending ? "bg-olive" : "bg-champagne"}`;
+        const tagText = document.createElement("span");
+        tagText.textContent = `${entry.tag || "Lời chúc"} · ${entry.date || "Gần đây"}`;
+        subRow.appendChild(dot);
+        subRow.appendChild(tagText);
+
+        meta.appendChild(authorRow);
+        meta.appendChild(subRow);
+        header.appendChild(avatar);
+        header.appendChild(meta);
+        card.appendChild(header);
+
+        // Quote Body
+        const quoteWrap = document.createElement("div");
+        quoteWrap.className = "relative mt-3.5 pl-4";
+
+        const openQuote = document.createElement("span");
+        openQuote.setAttribute("aria-hidden", "true");
+        openQuote.className = "absolute -left-0.5 -top-2 font-serif text-[32px] leading-none text-olive/25 select-none";
+        openQuote.textContent = "“";
 
         const body = document.createElement("p");
-        body.className = "mt-1.5 text-[12.5px] text-taupe leading-relaxed font-light";
+        body.className = "font-serif italic text-[19px] leading-[1.52] text-charcoal";
         body.textContent = entry.wish;
 
-        header.appendChild(author);
-        header.appendChild(badge);
-        card.appendChild(header);
-        card.appendChild(body);
+        quoteWrap.appendChild(openQuote);
+        quoteWrap.appendChild(body);
+        card.appendChild(quoteWrap);
+
+        // Footer: Signature & Heart Reaction
+        const footer = document.createElement("div");
+        footer.className = "mt-4 pt-3 border-t border-line/70 flex items-center justify-between";
+
+        const sig = document.createElement("span");
+        sig.className = "text-[10px] uppercase tracking-[0.2em] text-taupe/80";
+        sig.textContent = "Gửi cặp đôi";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.type = "button";
+        likeBtn.setAttribute("aria-pressed", String(liked));
+        likeBtn.setAttribute("aria-label", `Thả tim lời chúc của ${entry.name}`);
+        likeBtn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] transition-colors ${
+          liked
+            ? "text-olive border-olive/40 bg-cream"
+            : "text-taupe border-line bg-ivory hover:border-olive/40 hover:text-olive"
+        }`;
+
+        const iconEl = document.createElement("span");
+        iconEl.textContent = liked ? "♥" : "♡";
+
+        const likeCountEl = document.createElement("span");
+        likeCountEl.className = "tabular-nums";
+        likeCountEl.textContent = String(baseLikes + (liked ? 1 : 0));
+
+        likeBtn.appendChild(iconEl);
+        likeBtn.appendChild(likeCountEl);
+        likeBtn.addEventListener("click", () => toggleGuestbookLike(entryId, baseLikes, likeBtn, iconEl, likeCountEl));
+
+        footer.appendChild(sig);
+        footer.appendChild(likeBtn);
+        card.appendChild(footer);
         listEl.appendChild(card);
+
+        if (dotsEl && !guestbookExpanded) {
+          const dotBtn = document.createElement("button");
+          dotBtn.type = "button";
+          dotBtn.setAttribute("aria-label", `Xem lời chúc ${idx + 1}`);
+          dotBtn.addEventListener("click", () => {
+            card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          });
+          dotsEl.appendChild(dotBtn);
+        }
+      });
+
+      syncGuestbookDots();
+    }
+
+    function initGuestbookControls() {
+      const listEl = document.getElementById("guestbook-list");
+      const viewBtn = document.getElementById("btn-guestbook-view");
+      const prevBtn = document.getElementById("gb-prev");
+      const nextBtn = document.getElementById("gb-next");
+      if (!listEl || !viewBtn) return;
+
+      let scrollTick = null;
+      listEl.addEventListener(
+        "scroll",
+        () => {
+          if (scrollTick) clearTimeout(scrollTick);
+          scrollTick = setTimeout(syncGuestbookDots, 60);
+        },
+        { passive: true }
+      );
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          const stepPx = Math.round(listEl.clientWidth * 0.85);
+          listEl.scrollBy({ left: -stepPx, behavior: "smooth" });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          const stepPx = Math.round(listEl.clientWidth * 0.85);
+          listEl.scrollBy({ left: stepPx, behavior: "smooth" });
+        });
+      }
+
+      viewBtn.addEventListener("click", () => {
+        guestbookExpanded = !guestbookExpanded;
+        viewBtn.textContent = guestbookExpanded ? "Thu gọn" : "Xem tất cả";
+        viewBtn.setAttribute("aria-expanded", String(guestbookExpanded));
+        renderGuestbook();
       });
     }
 
@@ -1484,6 +1810,17 @@
       const resetBtn = document.getElementById("rsvp-reset-btn");
 
       renderGuestbook();
+      initGuestbookControls();
+
+      document.querySelectorAll(".wish-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const preset = chip.getAttribute("data-wish-preset");
+          if (preset && wishInput) {
+            wishInput.value = preset;
+            wishInput.focus();
+          }
+        });
+      });
 
       form.querySelectorAll('input[name="attend"]').forEach((radio) => {
         radio.addEventListener("change", () => {
@@ -1644,6 +1981,11 @@
       const label = document.getElementById("audio-label");
       const audioEl = document.getElementById("bg-music");
       audioEl.volume = 0.65;
+
+      const songTitle = WEDDING_CONFIG.musicTitle || "Nhạc nền";
+      btn.title = (WEDDING_CONFIG.musicUrl || "").trim()
+        ? `Bật / Tắt nhạc: ${songTitle}`
+        : `Bật / Tắt nhạc nền · Piano Canon in D (thêm 50-nam-ve-sau.mp3 để phát ${songTitle})`;
 
       let playing = false;
       let audioCtx = null;
