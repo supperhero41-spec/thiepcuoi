@@ -53,7 +53,7 @@ Mở file `index.html`, tìm đến `const WEDDING_CONFIG = { ... }` ở đầu 
 4. **Nhạc nền `.mp3` (tùy chọn):**
    - Chép file nhạc nhẹ `.mp3` vào `assets/audio/wedding-music.mp3` và điền `musicUrl: "./assets/audio/wedding-music.mp3"`. Nếu để trống, web vẫn phát giai điệu piano nhẹ mặc định.
 5. **Thẻ chia sẻ Zalo / Messenger (`og:image`):**
-   - Sau khi deploy lên tên miền thật, mở phần `<head>` trong `index.html` và thay `https://thiepcuoi-24u.pages.dev/assets/images/og-cover.jpg` thành URL HTTPS thật của bạn.
+   - Sau khi deploy lên tên miền thật, mở phần `<head>` trong `index.html` và thay `https://congtrang-kimphung.pages.dev/assets/images/og-cover.jpg` thành URL HTTPS thật của bạn.
 
 ---
 
@@ -66,7 +66,7 @@ Mở file `index.html`, tìm đến `const WEDDING_CONFIG = { ... }` ở đầu 
      - Cột A (`A2`, `A3`...): Nhập tên từng khách mời (VD: `Anh Minh & Gia đình`).
      - Cột B (`B2`): Dùng công thức tạo link mời hàng loạt:
        ```excel
-       ="https://thiepcuoi-24u.pages.dev/?guest=" & ENCODEURL(A2)
+       ="https://congtrang-kimphung.pages.dev/?guest=" & ENCODEURL(A2)
        ```
 2. Vào **Extensions > Apps Script**, dán toàn bộ nội dung file `google-apps-script.gs`.
 3. Chọn **Deploy > New deployment > Web app** (*Execute as: Me*, *Who has access: Anyone*).
