@@ -344,16 +344,16 @@
   <main class="paper-sheet mx-auto w-full max-w-[540px] min-h-screen bg-ivory shadow-[0_0_60px_rgba(36,38,32,0.08)] sm:my-6 sm:rounded-[32px] sm:border sm:border-olive/10 relative overflow-x-clip">
 
     <!-- ==================== 1. HERO SECTION (EDITORIAL MAGAZINE COVER) ==================== -->
-    <header id="hero" class="relative px-6 pt-9 pb-12 text-center">
+    <header id="hero" class="relative px-5 sm:px-6 pt-6 pb-8 text-center">
       <!-- Magazine Masthead -->
-      <div class="hero-enter flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-taupe pb-4 border-b border-olive/12 mb-6" style="--delay: 0ms;">
+      <div class="hero-enter flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-taupe pb-3 border-b border-olive/12 mb-4" style="--delay: 0ms;">
         <span>Wedding Invitation</span>
         <span data-bind="monogram" class="font-serif text-sm tracking-[0.2em] text-olive font-semibold">T &amp; P</span>
         <span data-bind="heroShortDate">09.01.2027</span>
       </div>
 
       <!-- English Script Flourish -->
-      <p class="hero-enter font-script text-[34px] leading-none text-olive mb-2" style="--delay: 100ms;">Save the Date</p>
+      <p class="hero-enter font-script text-[34px] leading-none text-olive mb-1.5" style="--delay: 100ms;">Save the Date</p>
 
       <!-- Couple Names -->
       <h1 class="hero-enter font-serif text-[36px] sm:text-[43px] font-normal tracking-[0.02em] text-charcoal leading-[1.12]" style="--delay: 180ms;">
@@ -362,14 +362,14 @@
         <span data-bind="brideName">Kim Phụng</span>
       </h1>
 
-      <p class="hero-enter mt-3 text-[11px] uppercase tracking-[0.26em] text-taupe" style="--delay: 240ms;">
+      <p class="hero-enter mt-2.5 text-[11px] uppercase tracking-[0.26em] text-taupe" style="--delay: 240ms;">
         <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
         <span class="mx-2 text-olive">•</span>
         <span data-bind="city">Gia Lai</span>
       </p>
 
       <!-- Editorial Arch Portrait Frame with Scroll Parallax -->
-      <div class="hero-enter mt-7 relative mx-auto max-w-[420px]" style="--delay: 280ms;">
+      <div class="hero-enter mt-5 relative mx-auto max-w-[420px]" style="--delay: 280ms;">
         <div class="aspect-[2/3] w-full overflow-hidden rounded-t-[210px] rounded-b-[28px] bg-gradient-to-b from-cream to-ivory border border-olive/20 p-2.5 shadow-[0_18px_45px_rgba(36,38,32,0.08)]">
           <div class="h-full w-full overflow-hidden rounded-t-[200px] rounded-b-[20px]">
             <img
@@ -384,12 +384,12 @@
       </div>
 
       <!-- Personalized Guest Invitation Card -->
-      <div class="hero-enter soft-card mt-8 mx-auto max-w-[420px] bg-cream/75 border border-olive/15 px-6 py-6 rounded-[24px] relative overflow-hidden" style="--delay: 380ms;">
+      <div class="hero-enter soft-card mt-5 mx-auto max-w-[420px] bg-cream/75 border border-olive/15 px-5 py-4 rounded-[24px] relative overflow-hidden" style="--delay: 380ms;">
         <p class="text-[10.5px] uppercase tracking-[0.26em] text-taupe">Trân trọng kính mời</p>
-        <p id="guest-name" class="mt-1.5 font-serif text-[27px] sm:text-[30px] italic font-medium text-charcoal leading-snug break-words">
+        <p id="guest-name" class="mt-1 font-serif text-[26px] sm:text-[29px] italic font-medium text-charcoal leading-snug break-words">
           Bạn &amp; Gia đình
         </p>
-        <div class="mt-3 flex items-center justify-center gap-3 text-[10.5px] tracking-[0.16em] uppercase text-olive">
+        <div class="mt-2.5 flex items-center justify-center gap-3 text-[10.5px] tracking-[0.16em] uppercase text-olive">
           <span class="h-px w-6 bg-olive/25"></span>
           <span>Đến dự buổi tiệc chung vui cùng gia đình chúng tôi</span>
           <span class="h-px w-6 bg-olive/25"></span>
@@ -397,7 +397,7 @@
       </div>
 
       <!-- Minimal Scroll Hint -->
-      <a href="#story-quote" aria-label="Cuộn xuống xem thông tin" class="hero-enter mt-7 inline-flex flex-col items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-taupe hover:text-charcoal transition-colors" style="--delay: 460ms;">
+      <a href="#story-quote" aria-label="Cuộn xuống xem thông tin" class="hero-enter mt-5 inline-flex flex-col items-center gap-1 text-[10px] uppercase tracking-[0.25em] text-taupe hover:text-charcoal transition-colors" style="--delay: 460ms;">
         <span>Cuộn xuống khám phá</span>
         <svg class="w-4 h-4 text-olive animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
@@ -406,31 +406,31 @@
     </header>
 
     <!-- ==================== 1B. POETIC CHAPTER INTERLUDE (EDITORIAL QUOTE) ==================== -->
-    <section id="story-quote" class="px-6 py-12 bg-gradient-to-b from-ivory via-cream/65 to-ivory">
-      <div class="max-w-[430px] mx-auto flex flex-col sm:flex-row items-center gap-6">
-        <div class="reveal-left shrink-0 w-32 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[64px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
+    <section id="story-quote" class="px-5 sm:px-6 py-7 bg-gradient-to-b from-ivory via-cream/65 to-ivory">
+      <div class="max-w-[430px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
+        <div class="reveal-left shrink-0 w-28 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[60px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
           <img
             src="./assets/images/gallery-07.jpg?v=2"
             alt="Khoảnh khắc dịu dàng dưới làn voan trắng"
             loading="lazy"
-            class="w-full h-full object-cover rounded-t-[58px] rounded-b-[13px]"
+            class="w-full h-full object-cover rounded-t-[54px] rounded-b-[13px]"
           />
         </div>
         <div class="reveal-right text-center sm:text-left" style="--reveal-delay: 90ms;">
           <p class="text-[10px] uppercase tracking-[0.28em] text-olive font-semibold">Chương Mới</p>
-          <blockquote class="mt-2.5 font-serif italic text-[22px] text-charcoal leading-[1.45]">
+          <blockquote class="mt-2 font-serif italic text-[20px] sm:text-[21px] text-charcoal leading-[1.42]">
             “Giữa muôn vàn khoảnh khắc của cuộc đời, điều dịu dàng nhất là được nắm tay nhau viết tiếp hành trình trăm năm.”
           </blockquote>
-          <p class="mt-3 text-[11px] uppercase tracking-[0.2em] text-taupe">— Công Trạng &amp; Kim Phụng</p>
+          <p class="mt-2.5 text-[11px] uppercase tracking-[0.2em] text-taupe">— Công Trạng &amp; Kim Phụng</p>
         </div>
       </div>
     </section>
 
     <!-- ==================== 2. THÔNG TIN GIA ĐÌNH & LỜI NGỎ ==================== -->
-    <section id="families" class="px-6 py-14 text-center">
+    <section id="families" class="px-5 sm:px-6 py-8 text-center">
       <!-- Minimalist Botanical Divider -->
-      <div class="reveal-scale flex justify-center mb-5" aria-hidden="true">
-        <svg id="olive-parallax" class="w-10 h-10 text-olive/80 will-change-transform" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+      <div class="reveal-scale flex justify-center mb-3" aria-hidden="true">
+        <svg id="olive-parallax" class="w-9 h-9 text-olive/80 will-change-transform" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M10 38C18 28 28 18 38 10" stroke-linecap="round" />
           <path d="M19 29C15 26 14 21 17 18C20 21 21 26 19 29Z" />
           <path d="M27 21C24 17 24 12 28 10C30 14 30 18 27 21Z" />
@@ -441,72 +441,66 @@
 
       <div class="reveal-up">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Hai bên gia đình</p>
-        <h2 class="mt-2 font-serif text-[30px] font-normal text-charcoal">Lời Ngỏ &amp; Gia Đình</h2>
+        <h2 class="mt-1.5 font-serif text-[29px] font-normal text-charcoal">Lời Ngỏ &amp; Gia Đình</h2>
       </div>
 
       <!-- Two-Column Family Grid -->
-      <div class="mt-8 grid grid-cols-2 gap-4 sm:gap-6 relative">
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 relative">
         <div class="hidden sm:block absolute left-1/2 top-3 bottom-3 w-px bg-olive/15 -translate-x-1/2"></div>
 
         <!-- Nhà Trai -->
-        <div class="reveal-left soft-card bg-cream/65 border border-olive/15 px-4 py-6 rounded-2xl">
+        <div class="reveal-left soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl">
           <p class="text-[10px] uppercase tracking-[0.24em] text-olive font-semibold">Nhà Trai</p>
-          <p class="mt-2.5 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="groomFather">Ông Nguyễn Anh Triêm</p>
+          <p class="mt-2 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="groomFather">Ông Nguyễn Anh Triêm</p>
           <p class="text-[13px] font-medium text-charcoal leading-relaxed" data-bind="groomMother">Bà Nguyễn Thị Thảo</p>
-          <p class="mt-2.5 text-[11px] text-taupe leading-relaxed" data-bind="groomAddress">Gia An, Hoài Nhơn Bắc, Gia Lai</p>
+          <p class="mt-2 text-[11px] text-taupe leading-relaxed" data-bind="groomAddress">Gia An, Hoài Nhơn Bắc, Gia Lai</p>
         </div>
 
         <!-- Nhà Gái -->
-        <div class="reveal-right soft-card bg-cream/65 border border-olive/15 px-4 py-6 rounded-2xl" style="--reveal-delay: 80ms;">
+        <div class="reveal-right soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl" style="--reveal-delay: 80ms;">
           <p class="text-[10px] uppercase tracking-[0.24em] text-olive font-semibold">Nhà Gái</p>
-          <p class="mt-2.5 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="brideFather">Ông Huỳnh Văn Vinh</p>
+          <p class="mt-2 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="brideFather">Ông Huỳnh Văn Vinh</p>
           <p class="text-[13px] font-medium text-charcoal leading-relaxed" data-bind="brideMother">Bà Đặng Thị Vân</p>
-          <p class="mt-2.5 text-[11px] text-taupe leading-relaxed" data-bind="brideAddress">Liễu An, Hoài Nhơn Bắc, Gia Lai</p>
+          <p class="mt-2 text-[11px] text-taupe leading-relaxed" data-bind="brideAddress">Liễu An, Hoài Nhơn Bắc, Gia Lai</p>
         </div>
       </div>
 
       <!-- Formal Announcement -->
-      <div class="mt-8 max-w-[430px] mx-auto">
+      <div class="mt-6 max-w-[430px] mx-auto">
         <div class="reveal-up">
-          <p class="text-[12px] uppercase tracking-[0.2em] text-taupe">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
-          <div class="mt-3">
-            <p class="font-serif text-[29px] text-charcoal leading-tight" data-bind="groomFullName">Nguyễn Công Trạng</p>
+          <p class="text-[11.5px] uppercase tracking-[0.2em] text-taupe">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
+          <div class="mt-2.5">
+            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="groomFullName">Nguyễn Công Trạng</p>
             <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5">Quý Nam</p>
-            <span class="block font-serif text-lg italic text-olive my-1.5">&amp;</span>
-            <p class="font-serif text-[29px] text-charcoal leading-tight" data-bind="brideFullName">Huỳnh Thị Kim Phụng</p>
+            <span class="block font-serif text-lg italic text-olive my-1">&amp;</span>
+            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="brideFullName">Huỳnh Thị Kim Phụng</p>
             <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5">Quý Nữ</p>
           </div>
         </div>
       </div>
 
-      <!-- Solar & Lunar Date Strip -->
-      <div class="reveal-scale mt-7 inline-block bg-cream/80 border border-olive/15 rounded-full px-7 py-3 shadow-[0_6px_18px_rgba(36,38,32,0.03)]" style="--reveal-delay: 80ms;">
-        <p class="text-[13px] font-medium tracking-[0.12em] uppercase text-charcoal" data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</p>
-        <p class="mt-1 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
-      </div>
+      <!-- Unified Schedule & Venue Card (Option 1A — Centered & Aligned) -->
+      <div class="reveal-scale soft-card mt-5 bg-cream/70 border border-olive/15 rounded-[26px] p-5 sm:p-6 text-center" style="--reveal-delay: 80ms;">
+        <p class="text-[10px] uppercase tracking-[0.26em] text-olive font-semibold">Thời gian &amp; Địa điểm</p>
+        <p class="mt-1.5 font-serif text-[23px] sm:text-[25px] font-medium tracking-[0.05em] text-charcoal leading-tight" data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</p>
+        <p class="mt-0.5 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
 
-      <!-- Editorial Vertical Timeline -->
-      <div class="mt-8 relative pl-7 text-left">
-        <div aria-hidden="true" class="absolute left-[11px] top-4 bottom-4 w-px bg-olive/25"></div>
-        <div id="events-list" class="space-y-5">
-          <!-- Hydrated dynamically from WEDDING_CONFIG.events -->
+        <!-- Balanced Two-Column Schedule Grid (Aligned with Family Grid above) -->
+        <div class="mt-4 pt-4 border-t border-olive/15 relative">
+          <div aria-hidden="true" class="absolute left-1/2 top-5 bottom-1 w-px bg-olive/15 -translate-x-1/2"></div>
+          <div id="events-list" class="grid grid-cols-2 gap-4 sm:gap-6">
+            <!-- Hydrated dynamically from WEDDING_CONFIG.events -->
+          </div>
         </div>
-      </div>
-
-      <!-- Venue Box -->
-      <div class="reveal-scale soft-card mt-8 bg-cream/70 border border-olive/15 p-6 rounded-[26px] text-center">
-        <p class="text-[10px] uppercase tracking-[0.25em] text-olive font-semibold">Địa điểm đãi tiệc</p>
-        <h3 class="mt-1.5 font-serif text-[24px] text-charcoal leading-snug" data-bind="venueName">Sân Vận Động Phường Hoài Nhơn Bắc</h3>
-        <p class="mt-1 text-[13px] text-taupe leading-relaxed" data-bind="venueAddress">Hoài Nhơn Bắc, Gia Lai</p>
 
         <!-- Action Buttons: Maps + Calendar -->
-        <div class="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+        <div class="mt-4 pt-4 border-t border-olive/15 flex flex-wrap sm:flex-nowrap gap-2.5 justify-center">
           <a
             id="btn-maps"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 bg-charcoal text-ivory px-6 py-3.5 text-[12px] uppercase tracking-[0.18em] rounded-full shadow-[0_8px_20px_rgba(36,38,32,0.14)] hover:bg-olive transition-colors"
+            class="inline-flex items-center justify-center gap-2 bg-charcoal text-ivory px-5 py-2.5 text-[11.5px] uppercase tracking-[0.18em] rounded-full shadow-[0_8px_20px_rgba(36,38,32,0.14)] hover:bg-olive transition-colors"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -520,7 +514,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 border border-olive/30 bg-ivory text-charcoal px-6 py-3.5 text-[12px] uppercase tracking-[0.18em] rounded-full hover:border-olive transition-colors"
+            class="inline-flex items-center justify-center gap-2 border border-olive/30 bg-ivory text-charcoal px-5 py-2.5 text-[11.5px] uppercase tracking-[0.18em] rounded-full hover:border-olive transition-colors"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
@@ -530,55 +524,55 @@
         </div>
       </div>
 
-      <p class="reveal-up mt-7 max-w-[430px] mx-auto text-[13.5px] leading-[1.8] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
+      <p class="reveal-up mt-5 max-w-[430px] mx-auto text-[13.5px] leading-[1.75] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
         Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!
       </p>
     </section>
 
     <!-- ==================== 3. LỊCH THÁNG KOREAN EDITORIAL & ĐỒNG HỒ ĐẾM NGƯỢC ==================== -->
-    <section id="countdown" class="mx-3 rounded-[32px] px-4 sm:px-5 py-14 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
+    <section id="countdown" class="mx-3 rounded-[28px] px-4 py-8 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
       <div class="reveal-up">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Đánh dấu ngày trọng đại</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Tháng 01 · 2027</h2>
-        <p class="mt-1 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
+        <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Tháng 01 · 2027</h2>
+        <p class="mt-0.5 text-[12px] italic text-taupe" data-bind="lunarDateDisplay">Nhằm ngày 02 tháng 12 năm Bính Ngọ</p>
       </div>
 
       <!-- Minimalist Korean Monthly Calendar Card -->
-      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-6 mx-auto max-w-[360px] bg-ivory/95 border border-olive/15 px-5 py-6 rounded-[24px]">
-        <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 pb-2.5 border-b border-olive/12 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
+      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-4 mx-auto max-w-[360px] bg-ivory/95 border border-olive/15 px-4 py-4 rounded-[22px]">
+        <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 pb-2 border-b border-olive/12 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
           <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="text-olive">CN</span>
         </div>
-        <div id="calendar-days" class="mt-3 grid grid-cols-7 gap-y-2 gap-x-1 text-[13px] tabular-nums">
+        <div id="calendar-days" class="mt-2.5 grid grid-cols-7 gap-y-1.5 gap-x-1 text-[13px] tabular-nums">
           <!-- Rendered dynamically by initWeddingCalendar() -->
         </div>
       </div>
 
       <!-- Live Countdown Strip (4 Independent Soft Cards) -->
-      <div id="countdown-grid" class="reveal-scale mt-6 grid grid-cols-4 gap-2.5 sm:gap-3" style="--reveal-delay: 90ms;">
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 0ms;">
-          <div id="cd-days" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Ngày</div>
+      <div id="countdown-grid" class="reveal-scale mt-4 grid grid-cols-4 gap-2 sm:gap-2.5" style="--reveal-delay: 90ms;">
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-3 px-1.5" style="--reveal-delay: 0ms;">
+          <div id="cd-days" class="font-serif text-[30px] sm:text-[36px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-taupe">Ngày</div>
         </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 70ms;">
-          <div id="cd-hours" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giờ</div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-3 px-1.5" style="--reveal-delay: 70ms;">
+          <div id="cd-hours" class="font-serif text-[30px] sm:text-[36px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-taupe">Giờ</div>
         </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 140ms;">
-          <div id="cd-minutes" class="font-serif text-[32px] sm:text-[38px] leading-none text-charcoal tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Phút</div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-3 px-1.5" style="--reveal-delay: 140ms;">
+          <div id="cd-minutes" class="font-serif text-[30px] sm:text-[36px] leading-none text-charcoal tabular-nums">00</div>
+          <div class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-taupe">Phút</div>
         </div>
-        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-4 px-1.5" style="--reveal-delay: 210ms;">
-          <div id="cd-seconds" class="font-serif text-[32px] sm:text-[38px] leading-none text-olive tabular-nums">00</div>
-          <div class="mt-2 text-[10px] uppercase tracking-[0.18em] text-taupe">Giây</div>
+        <div class="reveal-up soft-card bg-ivory/95 border border-olive/15 rounded-2xl py-3 px-1.5" style="--reveal-delay: 210ms;">
+          <div id="cd-seconds" class="font-serif text-[30px] sm:text-[36px] leading-none text-olive tabular-nums">00</div>
+          <div class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-taupe">Giây</div>
         </div>
       </div>
 
-      <p id="countdown-done" class="hidden mt-6 font-serif italic text-[22px] text-olive">
+      <p id="countdown-done" class="hidden mt-4 font-serif italic text-[20px] text-olive">
         Hôm nay là ngày trọng đại của chúng tôi! Hẹn gặp Quý khách tại buổi tiệc.
       </p>
     </section>
 
-    <div class="section-divider px-6 mt-12" aria-hidden="true">
+    <div class="section-divider px-6 my-4" aria-hidden="true">
       <svg class="w-5 h-5 text-olive/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M5 19C9 14 14 9 19 5" stroke-linecap="round" />
         <path d="M10 14C8 12 8 9 10 8C12 10 12 12 10 14Z" />
@@ -587,31 +581,31 @@
     </div>
 
     <!-- ==================== 5. ALBUM ẢNH CƯỚI (ORGANIC EDITORIAL GALLERY + LIGHTBOX) ==================== -->
-    <section id="gallery" class="px-6 py-14">
+    <section id="gallery" class="px-5 sm:px-6 py-7">
       <div class="reveal-up text-center">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Khoảnh khắc kỷ niệm</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Album Ảnh Cưới</h2>
-        <p class="mt-2 text-[12.5px] text-taupe font-light">Chạm vào từng bức ảnh để xem trọn vẹn kích thước lớn</p>
+        <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Album Ảnh Cưới</h2>
+        <p class="mt-1.5 text-[12.5px] text-taupe font-light">Chạm vào từng bức ảnh để xem trọn vẹn kích thước lớn</p>
       </div>
 
       <!-- Editorial Gallery Grid (8 ảnh đã chỉnh màu đồng bộ) -->
-      <div id="gallery-grid" class="mt-8 grid grid-cols-2 gap-3.5">
+      <div id="gallery-grid" class="mt-5 grid grid-cols-2 gap-3">
         <!-- Hydrated dynamically from WEDDING_CONFIG.gallery with loading="lazy" -->
       </div>
     </section>
 
     <!-- ==================== 6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT LỜI CHÚC ==================== -->
-    <section id="rsvp" class="mx-3 rounded-[32px] px-5 py-14 bg-gradient-to-b from-cream/55 via-cream/80 to-cream/55 border border-olive/10">
+    <section id="rsvp" class="mx-3 rounded-[28px] px-4 sm:px-5 py-8 bg-gradient-to-b from-cream/55 via-cream/80 to-cream/55 border border-olive/10">
       <div class="reveal-up text-center">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Phản hồi tham dự</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Xác Nhận &amp; Gửi Lời Chúc</h2>
-        <p class="mt-2 text-[13px] text-taupe font-light max-w-[390px] mx-auto leading-relaxed">
+        <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Xác Nhận &amp; Gửi Lời Chúc</h2>
+        <p class="mt-1.5 text-[13px] text-taupe font-light max-w-[390px] mx-auto leading-relaxed">
           Vui lòng xác nhận sự hiện diện trước ngày <span class="text-charcoal font-medium" data-bind="rsvpDeadline">01.01.2027</span> để hai gia đình chuẩn bị đón tiếp chu đáo nhất.
         </p>
       </div>
 
       <!-- RSVP Form -->
-      <form id="rsvp-form" class="reveal-up mt-8 space-y-5" style="--reveal-delay: 100ms;" novalidate>
+      <form id="rsvp-form" class="reveal-up mt-5 space-y-3.5" style="--reveal-delay: 100ms;" novalidate>
         <div>
           <label for="rsvp-name" class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-2">
             Tên khách mời <span class="text-olive">*</span>
@@ -736,8 +730,8 @@
       </div>
 
       <!-- Digital Guestbook Postcard Deck (Sổ Lưu Bút Lời Chúc) -->
-      <div id="guestbook-section" class="reveal-up mt-12 pt-9 border-t border-olive/15" style="--reveal-delay: 120ms;">
-        <div class="flex items-end justify-between gap-3 mb-5">
+      <div id="guestbook-section" class="reveal-up mt-8 pt-6 border-t border-olive/15" style="--reveal-delay: 120ms;">
+        <div class="flex items-end justify-between gap-3 mb-3.5">
           <div>
             <p class="text-[10.5px] uppercase tracking-[0.26em] text-olive font-semibold">Sổ Lưu Bút</p>
             <h3 class="mt-1 font-serif text-[25px] text-charcoal leading-none">Lời Chúc Yêu Thương</h3>
@@ -764,7 +758,7 @@
         </div>
 
         <!-- Carousel Navigation & Dots -->
-        <div id="guestbook-nav" class="mt-4 flex items-center justify-between gap-3">
+        <div id="guestbook-nav" class="mt-3.5 flex items-center justify-between gap-3">
           <button
             id="gb-prev"
             type="button"
@@ -795,11 +789,11 @@
     </section>
 
     <!-- ==================== 7. MỪNG CƯỚI (WEDDING GIFT) ==================== -->
-    <section id="gift" class="px-6 py-14 text-center">
+    <section id="gift" class="px-5 sm:px-6 py-8 text-center">
       <div class="reveal-up">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Hộp mừng cưới</p>
-        <h2 class="mt-1.5 font-serif text-[30px] font-normal text-charcoal">Gửi Trao Yêu Thương</h2>
-        <p class="mt-3 text-[13px] text-taupe font-light max-w-[390px] mx-auto leading-relaxed">
+        <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Gửi Trao Yêu Thương</h2>
+        <p class="mt-2 text-[13px] text-taupe font-light max-w-[390px] mx-auto leading-relaxed">
           Tình cảm và lời chúc phúc của Quý khách là món quà quý giá nhất. Nếu không thể đến dự trực tiếp, Quý khách có thể gửi lời chúc và quà mừng qua hộp mừng cưới trực tuyến bên dưới.
         </p>
       </div>
@@ -808,7 +802,7 @@
         id="btn-open-gift"
         type="button"
         style="--reveal-delay: 100ms;"
-        class="reveal-scale mt-6 inline-flex items-center justify-center gap-2.5 border border-olive/40 bg-cream/85 text-charcoal px-8 py-3.5 text-[12px] uppercase tracking-[0.2em] rounded-full shadow-[0_8px_22px_rgba(100,107,80,0.10)] hover:bg-olive hover:text-ivory transition-all"
+        class="reveal-scale mt-4 inline-flex items-center justify-center gap-2.5 border border-olive/40 bg-cream/85 text-charcoal px-8 py-3 text-[12px] uppercase tracking-[0.2em] rounded-full shadow-[0_8px_22px_rgba(100,107,80,0.10)] hover:bg-olive hover:text-ivory transition-all"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
@@ -817,7 +811,7 @@
       </button>
     </section>
 
-    <div class="section-divider px-6" aria-hidden="true">
+    <div class="section-divider px-6 my-1" aria-hidden="true">
       <svg class="w-5 h-5 text-olive/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
         <path d="M5 19C9 14 14 9 19 5" stroke-linecap="round" />
         <path d="M10 14C8 12 8 9 10 8C12 10 12 12 10 14Z" />
@@ -826,17 +820,17 @@
     </div>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="reveal-up px-6 py-12 text-center bg-ivory">
+    <footer class="reveal-up px-6 py-7 text-center bg-ivory">
       <p class="font-script text-[32px] text-olive leading-none">Thank You</p>
-      <p class="mt-2 font-serif text-[22px] text-charcoal">
+      <p class="mt-1.5 font-serif text-[22px] text-charcoal">
         <span data-bind="groomName">Công Trạng</span> &amp; <span data-bind="brideName">Kim Phụng</span>
       </p>
-      <p class="mt-1.5 text-[11px] uppercase tracking-[0.28em] text-taupe" data-bind="heroShortDate">09.01.2027</p>
-      <p class="mt-5 text-[11.5px] text-taupe/80">Rất hân hạnh được đón tiếp Quý khách!</p>
+      <p class="mt-1 text-[11px] uppercase tracking-[0.28em] text-taupe" data-bind="heroShortDate">09.01.2027</p>
+      <p class="mt-3 text-[11.5px] text-taupe/80">Rất hân hạnh được đón tiếp Quý khách!</p>
       <button
         id="btn-replay-envelope"
         type="button"
-        class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full border border-olive/20 bg-cream/70 text-[10.5px] uppercase tracking-[0.2em] text-olive hover:bg-olive hover:text-ivory transition-colors"
+        class="mt-3 inline-flex items-center px-4 py-1.5 rounded-full border border-olive/20 bg-cream/70 text-[10.5px] uppercase tracking-[0.2em] text-olive hover:bg-olive hover:text-ivory transition-colors"
       >
         Xem lại bìa thiệp
       </button>
@@ -1055,13 +1049,13 @@
           title: "Lễ Thành Hôn",
           time: "08:00",
           dateLabel: "Thứ Bảy, 09/01/2027",
-          note: "Được cử hành tại Tư gia (Gia An, Hoài Nhơn Bắc, Gia Lai)."
+          note: "Tư gia · Gia An, Hoài Nhơn Bắc, Gia Lai"
         },
         {
           title: "Tiệc Cưới Chung Vui",
           time: "11:00",
           dateLabel: "Thứ Bảy, 09/01/2027",
-          note: "Tại Sân Vận Động Phường Hoài Nhơn Bắc, Hoài Nhơn Bắc, Gia Lai."
+          note: "Sân Vận Động Phường Hoài Nhơn Bắc, Gia Lai"
         }
       ],
 
@@ -1177,36 +1171,24 @@
         }
       });
 
-      // Render Vertical Timeline Events
+      // Render Centered Two-Column Schedule
       const eventsList = document.getElementById("events-list");
       eventsList.innerHTML = "";
       WEDDING_CONFIG.events.forEach((ev, idx) => {
-        const row = document.createElement("div");
-        row.className = "reveal-up relative";
-        row.style.setProperty("--reveal-delay", `${idx * 120}ms`);
+        const col = document.createElement("div");
+        col.className = "reveal-up text-center px-1";
+        col.style.setProperty("--reveal-delay", `${idx * 90}ms`);
 
-        row.innerHTML = `
-          <span aria-hidden="true" class="absolute -left-7 top-5 w-[22px] h-[22px] rounded-full bg-ivory border-2 border-olive flex items-center justify-center shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-olive"></span>
-          </span>
-          <div class="soft-card border border-olive/15 bg-cream/55 px-5 py-4 rounded-2xl flex items-start justify-between gap-4">
-            <div>
-              <p class="text-[10px] uppercase tracking-[0.22em] text-olive font-semibold"></p>
-              <h3 class="mt-1 font-serif text-[22px] text-charcoal leading-snug"></h3>
-              <p class="mt-1 text-[12.5px] text-taupe font-light leading-relaxed"></p>
-            </div>
-            <div class="shrink-0 text-right border-l border-olive/15 pl-4">
-              <span class="font-serif text-[26px] text-charcoal leading-none tabular-nums"></span>
-              <span class="block mt-1 text-[10px] uppercase tracking-[0.16em] text-taupe">Vào lúc</span>
-            </div>
-          </div>
+        col.innerHTML = `
+          <p class="font-serif text-[26px] sm:text-[28px] text-olive leading-none tabular-nums"></p>
+          <h3 class="mt-1.5 font-serif text-[19px] sm:text-[20px] text-charcoal leading-snug"></h3>
+          <p class="mt-1 text-[11.5px] text-taupe font-light leading-relaxed"></p>
         `;
-        const ps = row.querySelectorAll("p");
-        ps[0].textContent = ev.dateLabel;
-        row.querySelector("h3").textContent = ev.title;
+        const ps = col.querySelectorAll("p");
+        ps[0].textContent = ev.time;
+        col.querySelector("h3").textContent = ev.title;
         ps[1].textContent = ev.note;
-        row.querySelector(".shrink-0 span").textContent = ev.time;
-        eventsList.appendChild(row);
+        eventsList.appendChild(col);
       });
 
       // Maps & Google Calendar Links
