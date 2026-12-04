@@ -1245,6 +1245,11 @@
       });
     }
 
+    function getSsrGuestName() {
+      const el = document.getElementById("envelope-guest-name");
+      return el ? String(el.getAttribute("data-ssr-guest") || "").trim().slice(0, 80) : "";
+    }
+
     function applyGuestName(name) {
       const cleanGuest = String(name || "").trim().slice(0, 80);
       const guestEl = document.getElementById("guest-name");
@@ -1272,12 +1277,22 @@
       }
 
       const guestId = getRequestedGuestId();
+      const ssrGuest = getSsrGuestName();
+      if (ssrGuest) {
+        if (guestId) writeCachedGuestName(guestId, ssrGuest);
+        applyGuestName(ssrGuest);
+        return;
+      }
+
       if (guestId) {
         const cached = readCachedGuestName(guestId);
         if (cached) {
           applyGuestName(cached);
         } else {
-          applyGuestName("");
+          ["guest-name", "envelope-guest-name"].forEach((elId) => {
+            const el = document.getElementById(elId);
+            if (el) el.textContent = "···";
+          });
           setGuestLoadingState(true);
         }
         return;
@@ -1643,7 +1658,13 @@
       const guestId = includeGuestId ? getRequestedGuestId() : "";
 
       if (!isGoogleScriptConfigured()) {
-        if (includeGuestId) setGuestLoadingState(false);
+        if (includeGuestId) {
+          setGuestLoadingState(false);
+          const envEl = document.getElementById("envelope-guest-name");
+          if (envEl && envEl.textContent.trim() === "···") {
+            applyGuestName("");
+          }
+        }
         return;
       }
 
@@ -1698,7 +1719,13 @@
       } catch (err) {
         console.warn("Guestbook sync skipped:", err);
       } finally {
-        if (includeGuestId) setGuestLoadingState(false);
+        if (includeGuestId) {
+          setGuestLoadingState(false);
+          const envEl = document.getElementById("envelope-guest-name");
+          if (envEl && envEl.textContent.trim() === "···") {
+            applyGuestName("");
+          }
+        }
       }
     }
 
@@ -1984,7 +2011,7 @@
 
       renderGuestbook();
       initGuestbookControls();
-      fetchRemoteGuestbook({ includeGuestId: true });
+      fetchRemoteGuestbook({ includeGuestId: !getSsrGuestName() });
 
       document.querySelectorAll(".wish-chip").forEach((chip) => {
         chip.addEventListener("click", () => {

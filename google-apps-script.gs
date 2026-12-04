@@ -81,6 +81,26 @@ function lookupGuestById_(rawId) {
     .slice(0, 80);
 }
 
+function getAllGuestsMap_() {
+  var sheet = getGuestSheet_();
+  if (!sheet) return {};
+
+  var lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return {};
+
+  var values = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  var map = {};
+  for (var i = 0; i < values.length; i++) {
+    var name = String(values[i][0] === undefined || values[i][0] === null ? "" : values[i][0])
+      .trim()
+      .slice(0, 80);
+    if (name) {
+      map[String(i + 1)] = name;
+    }
+  }
+  return map;
+}
+
 function sanitizeCellText_(value, maxLength) {
   var text = String(value === undefined || value === null ? "" : value).trim();
   if (maxLength && text.length > maxLength) {
@@ -143,8 +163,17 @@ function doPost(e) {
 
 function doGet(e) {
   try {
+    var action = e && e.parameter && e.parameter.action ? String(e.parameter.action).trim().toLowerCase() : "";
     var guestId = e && e.parameter && e.parameter.id ? String(e.parameter.id).trim() : "";
     var guestName = guestId ? lookupGuestById_(guestId) : "";
+
+    if (action === "guests") {
+      return jsonResponse_({
+        result: "success",
+        guest: guestName,
+        guests: getAllGuestsMap_()
+      });
+    }
 
     var sheet = getRsvpSheet_();
     var rawLimit = e && e.parameter && e.parameter.limit ? Number(e.parameter.limit) : 50;

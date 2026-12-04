@@ -71,6 +71,7 @@ File `google-apps-script.gs` hỗ trợ đồng thời **lưu RSVP (`doPost`)** 
        =IF(A2="", "", "https://congtrang-kimphung.pages.dev/?id=" & (ROW()-1))
        ```
        *(Nếu Google Sheets dùng ngôn ngữ Tiếng Việt, đổi dấu `,` thành dấu `;`. Lưu ý: không xóa hoặc chèn dòng ở giữa danh sách `KhachMoi` sau khi đã gửi link cho khách).*
+   - **Tăng tốc hiển thị tên khách tại Cloudflare Edge (`functions/_middleware.js`):** Khi deploy lên Cloudflare Pages có gắn KV binding `GUEST_CACHE`, middleware tự động cache danh sách khách tại Edge và chèn thẳng tên khách vào HTML/thẻ chia sẻ Zalo trước khi gửi về điện thoại. Sau khi thêm khách mới vào Sheet, bạn có thể mở `https://congtrang-kimphung.pages.dev/?refresh=1` để làm mới cache ngay lập tức.
 2. Vào **Extensions > Apps Script**, dán toàn bộ nội dung file `google-apps-script.gs`.
 3. Chọn **Deploy > New deployment > Web app** (*Execute as: Me*, *Who has access: Anyone*).
 4. Sao chép **Web app URL** dán vào `WEDDING_CONFIG.googleScriptUrl` trong `index.html`.
