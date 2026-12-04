@@ -66,10 +66,11 @@ File `google-apps-script.gs` hỗ trợ đồng thời **lưu RSVP (`doPost`)** 
      `Timestamp` | `TenKhach` | `ThamDu` | `SoNguoi` | `LoiChuc`
    - **Tab `KhachMoi`**:
      - Cột A (`A2`, `A3`...): Nhập tên từng khách mời (VD: `Anh Minh & Gia đình`).
-     - Cột B (`B2`): Dùng công thức tạo link mời hàng loạt:
+     - Cột B (`B2`): Dùng công thức tạo link mời siêu gọn dạng `?id=1`, `?id=2` (web vẫn giữ tương thích với `?guest=...`):
        ```excel
-       ="https://congtrang-kimphung.pages.dev/?guest=" & ENCODEURL(A2)
+       =IF(A2="", "", "https://congtrang-kimphung.pages.dev/?id=" & (ROW()-1))
        ```
+       *(Nếu Google Sheets dùng ngôn ngữ Tiếng Việt, đổi dấu `,` thành dấu `;`. Lưu ý: không xóa hoặc chèn dòng ở giữa danh sách `KhachMoi` sau khi đã gửi link cho khách).*
 2. Vào **Extensions > Apps Script**, dán toàn bộ nội dung file `google-apps-script.gs`.
 3. Chọn **Deploy > New deployment > Web app** (*Execute as: Me*, *Who has access: Anyone*).
 4. Sao chép **Web app URL** dán vào `WEDDING_CONFIG.googleScriptUrl` trong `index.html`.

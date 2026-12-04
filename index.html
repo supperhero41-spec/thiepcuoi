@@ -1197,24 +1197,93 @@
     }
 
     /* =========================================================================
-       2. PERSONALIZED GUEST NAME (?guest=...)
+       2. PERSONALIZED GUEST NAME (?guest=... / ?id=...)
        ========================================================================= */
-    function initGuestPersonalization() {
+    const GUEST_CACHE_KEY = "tp_wedding_guest_cache_v1";
+
+    function getRequestedGuestId() {
       const params = new URLSearchParams(window.location.search);
       const rawGuest = params.get("guest");
-      const cleanGuest = rawGuest ? rawGuest.trim().slice(0, 80) : "";
+      if (rawGuest && rawGuest.trim()) return "";
+      const rawId = params.get("id");
+      const cleanId = rawId ? rawId.trim() : "";
+      return /^\d+$/.test(cleanId) && Number(cleanId) >= 1 ? cleanId : "";
+    }
 
+    function readCachedGuestName(id) {
+      if (!id) return "";
+      try {
+        const raw = localStorage.getItem(GUEST_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" && typeof parsed[id] === "string"
+          ? parsed[id].trim().slice(0, 80)
+          : "";
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function writeCachedGuestName(id, name) {
+      if (!id || !name) return;
+      try {
+        const raw = localStorage.getItem(GUEST_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const cache = parsed && typeof parsed === "object" ? parsed : {};
+        cache[id] = String(name).trim().slice(0, 80);
+        localStorage.setItem(GUEST_CACHE_KEY, JSON.stringify(cache));
+      } catch (err) {
+        console.warn("Guest cache write skipped:", err);
+      }
+    }
+
+    function setGuestLoadingState(isLoading) {
+      ["guest-name", "envelope-guest-name"].forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.classList.add("transition-opacity", "duration-300");
+        el.classList.toggle("opacity-60", Boolean(isLoading));
+      });
+    }
+
+    function applyGuestName(name) {
+      const cleanGuest = String(name || "").trim().slice(0, 80);
       const guestEl = document.getElementById("guest-name");
       const envelopeGuestEl = document.getElementById("envelope-guest-name");
       const rsvpNameInput = document.getElementById("rsvp-name");
 
       const displayName = cleanGuest || "Bạn & Gia đình";
-      guestEl.textContent = displayName;
+      if (guestEl) guestEl.textContent = displayName;
       if (envelopeGuestEl) envelopeGuestEl.textContent = displayName;
 
-      if (cleanGuest && rsvpNameInput && !rsvpNameInput.value) {
+      if (cleanGuest && rsvpNameInput && (!rsvpNameInput.value || rsvpNameInput.dataset.autoFilled === "1")) {
         rsvpNameInput.value = cleanGuest;
+        rsvpNameInput.dataset.autoFilled = "1";
       }
+    }
+
+    function initGuestPersonalization() {
+      const params = new URLSearchParams(window.location.search);
+      const rawGuest = params.get("guest");
+      const cleanGuest = rawGuest ? rawGuest.trim().slice(0, 80) : "";
+
+      if (cleanGuest) {
+        applyGuestName(cleanGuest);
+        return;
+      }
+
+      const guestId = getRequestedGuestId();
+      if (guestId) {
+        const cached = readCachedGuestName(guestId);
+        if (cached) {
+          applyGuestName(cached);
+        } else {
+          applyGuestName("");
+          setGuestLoadingState(true);
+        }
+        return;
+      }
+
+      applyGuestName("");
     }
 
     /* =========================================================================
@@ -1569,19 +1638,34 @@
       return merged;
     }
 
-    async function fetchRemoteGuestbook() {
-      if (!isGoogleScriptConfigured()) return;
+    async function fetchRemoteGuestbook(options = {}) {
+      const { includeGuestId = false } = options;
+      const guestId = includeGuestId ? getRequestedGuestId() : "";
+
+      if (!isGoogleScriptConfigured()) {
+        if (includeGuestId) setGuestLoadingState(false);
+        return;
+      }
 
       const baseUrl = (WEDDING_CONFIG.googleScriptUrl || "").trim();
       const separator = baseUrl.includes("?") ? "&" : "?";
-      const endpoint = `${baseUrl}${separator}limit=50&t=${Date.now()}`;
+      const guestParam = guestId ? `&id=${encodeURIComponent(guestId)}` : "";
+      const endpoint = `${baseUrl}${separator}limit=50${guestParam}&t=${Date.now()}`;
 
       try {
         const res = await fetch(endpoint, { method: "GET", redirect: "follow" });
         if (!res.ok) return;
 
         const data = await res.json();
-        if (!data || !Array.isArray(data.wishes)) return;
+        if (!data) return;
+
+        if (includeGuestId && guestId && typeof data.guest === "string" && data.guest.trim()) {
+          const resolvedName = data.guest.trim().slice(0, 80);
+          applyGuestName(resolvedName);
+          writeCachedGuestName(guestId, resolvedName);
+        }
+
+        if (!Array.isArray(data.wishes)) return;
 
         remoteGuestbookEntries = data.wishes
           .filter((item) => item && String(item.name || "").trim() && String(item.wish || "").trim())
@@ -1613,6 +1697,8 @@
         renderGuestbook();
       } catch (err) {
         console.warn("Guestbook sync skipped:", err);
+      } finally {
+        if (includeGuestId) setGuestLoadingState(false);
       }
     }
 
@@ -1898,7 +1984,7 @@
 
       renderGuestbook();
       initGuestbookControls();
-      fetchRemoteGuestbook();
+      fetchRemoteGuestbook({ includeGuestId: true });
 
       document.querySelectorAll(".wish-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
@@ -1922,6 +2008,7 @@
       });
 
       nameInput.addEventListener("input", () => {
+        delete nameInput.dataset.autoFilled;
         if (nameInput.value.trim()) {
           nameError.classList.add("hidden");
         }
