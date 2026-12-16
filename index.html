@@ -1107,14 +1107,14 @@ Rất hân hạnh được đón tiếp!</p>
       <!-- Gift Details Body -->
       <div class="p-6 text-center">
         <div class="mx-auto w-48 h-48 bg-white border border-olive/15 p-2.5 rounded-2xl shadow-sm">
-          <img id="gift-qr-img" src="/assets/images/qr-groom.png" alt="Mã VietQR mừng cưới" class="w-full h-full object-contain rounded-xl" />
+          <img id="gift-qr-img" src="/assets/images/qr-groom.png?v=2" alt="Mã VietQR mừng cưới" class="w-full h-full object-contain rounded-xl" />
         </div>
 
         <div class="mt-5 space-y-1.5 text-[13px]">
-          <p class="text-[11px] uppercase tracking-[0.2em] text-olive font-medium" id="gift-bank-name">Techcombank</p>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-olive font-medium" id="gift-bank-name">Vietcombank</p>
           <p class="font-medium text-charcoal text-[15px]" id="gift-account-holder">NGUYEN CONG TRANG</p>
           <div class="pt-1 flex items-center justify-center gap-2.5">
-            <span id="gift-account-number" class="font-serif text-[22px] tracking-[0.06em] text-charcoal tabular-nums">190368689999</span>
+            <span id="gift-account-number" class="font-serif text-[22px] tracking-[0.06em] text-charcoal tabular-nums">0421000481100</span>
             <button
               id="btn-copy-stk"
               type="button"
@@ -1216,19 +1216,19 @@ Rất hân hạnh được đón tiếp!</p>
       // Sổ Lưu Bút hiển thị lời chúc thật từ khách mời (đồng bộ Google Sheets)
       starterWishes: [],
 
-      // Thông tin mừng cưới (Cập nhật tên ngân hàng, STK thật & thay ảnh qr-groom.png / qr-bride.png)
+      // Thông tin mừng cưới chính thức
       bankInfo: {
         groom: {
-          bankName: "Techcombank (Mẫu — Vui lòng cập nhật STK thật)",
-          accountNumber: "190368689999",
+          bankName: "Vietcombank",
+          accountNumber: "0421000481100",
           accountHolder: "NGUYEN CONG TRANG",
-          qrImage: "/assets/images/qr-groom.png"
+          qrImage: "/assets/images/qr-groom.png?v=2"
         },
         bride: {
-          bankName: "Vietcombank (Mẫu — Vui lòng cập nhật STK thật)",
-          accountNumber: "001100886868",
+          bankName: "MB Bank",
+          accountNumber: "0964389505",
           accountHolder: "HUYNH THI KIM PHUNG",
-          qrImage: "/assets/images/qr-bride.png"
+          qrImage: "/assets/images/qr-bride.png?v=2"
         }
       },
 
