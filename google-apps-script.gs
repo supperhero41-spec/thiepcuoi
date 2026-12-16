@@ -9,11 +9,13 @@
  *   + Nếu có tham số ?id=1, ?id=2..., tự động tra tên khách ở cột A (hàng id + 1) trong tab "KhachMoi" (hoặc "Khách mời").
  * - Tự động tạo tab "RSVP" và hàng tiêu đề nếu chưa có sẵn.
  *
- * Công thức tạo link mời gọn ở ô B2 (tab KhachMoi):
- *   =IF(A2="", "", "https://congtrang-kimphung.pages.dev/?id=" & (ROW()-1))
+ * Công thức tạo link mời cho 3 ngày tổ chức (tab KhachMoi - Phương án A chung 1 danh sách):
+ *   - Đính hôn (01/01): =IF(A2="", "", "https://congtrang-kimphung.pages.dev/dinh-hon?id=" & (ROW()-1))
+ *   - Nhà trai (09/01): =IF(A2="", "", "https://congtrang-kimphung.pages.dev/?id=" & (ROW()-1))
+ *   - Báo hỷ (17/01):   =IF(A2="", "", "https://congtrang-kimphung.pages.dev/bao-hy?id=" & (ROW()-1))
  *
  * Hướng dẫn triển khai:
- * 1. Tạo Google Sheets có tab "KhachMoi" (cột A nhập tên khách từ A2) và tab "RSVP" (hàng 1: Timestamp | TenKhach | ThamDu | SoNguoi | LoiChuc).
+ * 1. Tạo Google Sheets có tab "KhachMoi" (cột A nhập tên khách từ A2) và tab "RSVP" (hàng 1: Timestamp | TenKhach | ThamDu | SoNguoi | LoiChuc | SuKien).
  * 2. Vào Extensions > Apps Script, dán toàn bộ đoạn mã này vào và lưu lại.
  * 3. Chọn Deploy > New deployment (hoặc Manage deployments > Edit > New version) > Type: Web app
  *    - Execute as: Me (Tôi)
@@ -22,7 +24,7 @@
  */
 
 var RSVP_SHEET_NAME = "RSVP";
-var RSVP_HEADERS = ["Timestamp", "TenKhach", "ThamDu", "SoNguoi", "LoiChuc"];
+var RSVP_HEADERS = ["Timestamp", "TenKhach", "ThamDu", "SoNguoi", "LoiChuc", "SuKien"];
 var GUEST_SHEET_NAME = "KhachMoi";
 
 function getRsvpSheet_() {
@@ -33,6 +35,8 @@ function getRsvpSheet_() {
   }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(RSVP_HEADERS);
+  } else if (!String(sheet.getRange(1, 6).getValue() || "").trim()) {
+    sheet.getRange(1, 6).setValue("SuKien");
   }
   return sheet;
 }
@@ -134,6 +138,7 @@ function doPost(e) {
     var name = sanitizeCellText_(data.name, 120);
     var attend = sanitizeCellText_(data.attend, 80);
     var wish = sanitizeCellText_(data.wish, 1000);
+    var eventName = sanitizeCellText_(data.event, 80);
 
     var guests;
     var parsedGuests = Number(data.guests);
@@ -151,7 +156,7 @@ function doPost(e) {
       guests = 1;
     }
 
-    sheet.appendRow([new Date(), name, attend, guests, wish]);
+    sheet.appendRow([new Date(), name, attend, guests, wish, eventName]);
 
     return jsonResponse_({ result: "success" });
   } catch (err) {

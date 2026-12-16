@@ -346,23 +346,23 @@
         <!-- Decorative Top Flap Visual with Soft Curved V-Flap -->
         <div class="envelope-flap relative bg-gradient-to-b from-[#E9E9D8] to-[#DFE0C9] px-6 pt-7 pb-14 text-center">
           <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-taupe">
-            <span>The Wedding</span>
-            <span>09 · 01 · 2027</span>
+            <span data-bind="envelopeTopLabel">The Wedding</span>
+            <span data-bind="envelopeDate">09 · 01 · 2027</span>
           </div>
 
-          <!-- Watermark 09 & Overlapping Script Names (Matching Printed Envelope) -->
+          <!-- Watermark Day Number & Overlapping Script Names (Matching Printed Envelope) -->
           <div class="relative mt-4 py-3 select-none">
-            <span aria-hidden="true" class="font-serif text-[88px] leading-none font-semibold text-olive/15 tracking-tight">09</span>
+            <span aria-hidden="true" data-bind="envelopeDayNumber" class="font-serif text-[88px] leading-none font-semibold text-olive/15 tracking-tight">09</span>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
               <p class="font-serif italic text-[28px] sm:text-[31px] text-charcoal leading-tight">
-                <span data-bind="groomName">Công Trạng</span>
+                <span data-bind="primaryName">Công Trạng</span>
                 <span class="text-olive mx-1">&amp;</span>
-                <span data-bind="brideName">Kim Phụng</span>
+                <span data-bind="secondaryName">Kim Phụng</span>
               </p>
             </div>
           </div>
 
-          <p class="mt-1 text-[11px] uppercase tracking-[0.22em] text-taupe">
+          <p class="mt-1 text-[11px] uppercase tracking-[0.22em] text-taupe" data-bind="envelopeVenueLine">
             11:00 · Sân Vận Động Phường Hoài Nhơn Bắc
           </p>
 
@@ -415,7 +415,7 @@
     >
       <img
         id="desktop-cover-img"
-        src="./assets/images/hero.jpg?v=3"
+        src="/assets/images/hero.jpg?v=3"
         alt="Ảnh cưới Công Trạng và Kim Phụng"
         class="desktop-cover-img absolute inset-0 w-full h-full object-cover object-[center_30%]"
         fetchpriority="high"
@@ -426,7 +426,7 @@
 
       <!-- Top Editorial Masthead -->
       <div class="relative z-10 px-9 pt-9 flex items-center justify-between text-[10.5px] uppercase tracking-[0.28em] text-ivory/90">
-        <span>Wedding Invitation</span>
+        <span data-bind="mastheadLabel">Wedding Invitation</span>
         <span data-bind="monogram" class="font-serif text-[16px] tracking-[0.22em] text-ivory font-semibold">T &amp; P</span>
         <span data-bind="heroShortDate">09.01.2027</span>
       </div>
@@ -435,9 +435,9 @@
       <div class="relative z-10 px-9 pb-9">
         <p class="hero-enter font-script text-[36px] xl:text-[42px] leading-none text-[#E6DFC5] mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]" style="--delay: 80ms;">Save the Date</p>
         <h2 class="hero-enter font-serif text-[38px] xl:text-[46px] font-normal tracking-[0.02em] text-ivory leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" style="--delay: 160ms;">
-          <span data-bind="groomName">Công Trạng</span>
+          <span data-bind="primaryName">Công Trạng</span>
           <span class="italic font-light text-[#E6DFC5] mx-1">&amp;</span>
-          <span data-bind="brideName">Kim Phụng</span>
+          <span data-bind="secondaryName">Kim Phụng</span>
         </h2>
         <p class="hero-enter mt-2 text-[11px] uppercase tracking-[0.26em] text-ivory/90" style="--delay: 220ms;">
           <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
@@ -475,7 +475,7 @@
         <header id="hero" class="lg:hidden relative px-5 sm:px-6 pt-6 pb-8 text-center">
       <!-- Magazine Masthead -->
       <div class="hero-enter flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-taupe pb-3 border-b border-olive/12 mb-4" style="--delay: 0ms;">
-        <span>Wedding Invitation</span>
+        <span data-bind="mastheadLabel">Wedding Invitation</span>
         <span data-bind="monogram" class="font-serif text-sm tracking-[0.2em] text-olive font-semibold">T &amp; P</span>
         <span data-bind="heroShortDate">09.01.2027</span>
       </div>
@@ -485,9 +485,9 @@
 
       <!-- Couple Names -->
       <h1 class="hero-enter font-serif text-[36px] sm:text-[43px] font-normal tracking-[0.02em] text-charcoal leading-[1.12]" style="--delay: 180ms;">
-        <span data-bind="groomName">Công Trạng</span>
+        <span data-bind="primaryName">Công Trạng</span>
         <span class="italic font-light text-champagne mx-1.5">&amp;</span>
-        <span data-bind="brideName">Kim Phụng</span>
+        <span data-bind="secondaryName">Kim Phụng</span>
       </h1>
 
       <p class="hero-enter mt-2.5 text-[11px] uppercase tracking-[0.26em] text-taupe" style="--delay: 240ms;">
@@ -502,7 +502,7 @@
           <div class="h-full w-full overflow-hidden rounded-t-[200px] rounded-b-[20px]">
             <img
               id="hero-parallax-img"
-              src="./assets/images/hero.jpg?v=3"
+              src="/assets/images/hero.jpg?v=3"
               alt="Ảnh cưới Công Trạng và Kim Phụng"
               class="parallax-img h-full w-full object-cover"
               fetchpriority="high"
@@ -551,7 +551,7 @@
       <div class="max-w-[430px] lg:max-w-[560px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5 lg:gap-7">
         <div class="reveal-left shrink-0 w-28 lg:w-32 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[60px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
           <img
-            src="./assets/images/gallery-07.jpg?v=3"
+            src="/assets/images/gallery-07.jpg?v=3"
             alt="Khoảnh khắc dịu dàng dưới làn voan trắng"
             loading="lazy"
             class="w-full h-full object-cover rounded-t-[54px] rounded-b-[13px]"
@@ -562,7 +562,7 @@
           <blockquote class="mt-2 font-serif italic text-[20px] sm:text-[21px] text-charcoal leading-[1.42]">
             “Giữa muôn vàn khoảnh khắc của cuộc đời, điều dịu dàng nhất là được nắm tay nhau viết tiếp hành trình trăm năm.”
           </blockquote>
-          <p class="mt-2.5 text-[11px] uppercase tracking-[0.2em] text-taupe">— Công Trạng &amp; Kim Phụng</p>
+          <p class="mt-2.5 text-[11px] uppercase tracking-[0.2em] text-taupe">— <span data-bind="primaryName">Công Trạng</span> &amp; <span data-bind="secondaryName">Kim Phụng</span></p>
         </div>
       </div>
     </section>
@@ -586,11 +586,11 @@
       </div>
 
       <!-- Two-Column Family Grid -->
-      <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 relative">
+      <div id="families-grid" class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 relative">
         <div class="hidden sm:block absolute left-1/2 top-3 bottom-3 w-px bg-olive/15 -translate-x-1/2"></div>
 
         <!-- Nhà Trai -->
-        <div class="reveal-left soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl">
+        <div id="family-groom-card" class="reveal-left soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl">
           <p class="text-[10px] uppercase tracking-[0.24em] text-olive font-semibold">Nhà Trai</p>
           <p class="mt-2 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="groomFather">Ông Nguyễn Anh Triêm</p>
           <p class="text-[13px] font-medium text-charcoal leading-relaxed" data-bind="groomMother">Bà Nguyễn Thị Thảo</p>
@@ -598,7 +598,7 @@
         </div>
 
         <!-- Nhà Gái -->
-        <div class="reveal-right soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl" style="--reveal-delay: 80ms;">
+        <div id="family-bride-card" class="reveal-right soft-card bg-cream/65 border border-olive/15 px-3.5 py-4 rounded-2xl" style="--reveal-delay: 80ms;">
           <p class="text-[10px] uppercase tracking-[0.24em] text-olive font-semibold">Nhà Gái</p>
           <p class="mt-2 text-[13px] font-medium text-charcoal leading-relaxed" data-bind="brideFather">Ông Huỳnh Văn Vinh</p>
           <p class="text-[13px] font-medium text-charcoal leading-relaxed" data-bind="brideMother">Bà Đặng Thị Vân</p>
@@ -609,13 +609,13 @@
       <!-- Formal Announcement -->
       <div class="mt-6 max-w-[430px] lg:max-w-[520px] mx-auto">
         <div class="reveal-up">
-          <p class="text-[11.5px] uppercase tracking-[0.2em] text-taupe">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
+          <p class="text-[11.5px] uppercase tracking-[0.2em] text-taupe" data-bind="announcementHeading">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
           <div class="mt-2.5">
-            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="groomFullName">Nguyễn Công Trạng</p>
-            <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5">Quý Nam</p>
+            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="primaryFullName">Nguyễn Công Trạng</p>
+            <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5" data-bind="primaryRole">Quý Nam</p>
             <span class="block font-serif text-lg italic text-olive my-1">&amp;</span>
-            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="brideFullName">Huỳnh Thị Kim Phụng</p>
-            <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5">Quý Nữ</p>
+            <p class="font-serif text-[28px] sm:text-[29px] text-charcoal leading-tight" data-bind="secondaryFullName">Huỳnh Thị Kim Phụng</p>
+            <p class="text-[10px] uppercase tracking-[0.28em] text-taupe mt-0.5" data-bind="secondaryRole">Quý Nữ</p>
           </div>
         </div>
       </div>
@@ -964,7 +964,7 @@
     <footer class="reveal-up px-6 lg:px-9 py-7 lg:py-9 text-center bg-ivory">
       <p class="font-script text-[32px] text-olive leading-none">Thank You</p>
       <p class="mt-1.5 font-serif text-[22px] text-charcoal">
-        <span data-bind="groomName">Công Trạng</span> &amp; <span data-bind="brideName">Kim Phụng</span>
+        <span data-bind="primaryName">Công Trạng</span> &amp; <span data-bind="secondaryName">Kim Phụng</span>
       </p>
       <p class="mt-1 text-[11px] uppercase tracking-[0.28em] text-taupe" data-bind="heroShortDate">09.01.2027</p>
       <p class="mt-3 text-[11.5px] text-taupe/80">Rất hân hạnh được đón tiếp Quý khách!</p>
@@ -1108,7 +1108,7 @@
       <!-- Gift Details Body -->
       <div class="p-6 text-center">
         <div class="mx-auto w-48 h-48 bg-white border border-olive/15 p-2.5 rounded-2xl shadow-sm">
-          <img id="gift-qr-img" src="./assets/images/qr-groom.png" alt="Mã VietQR mừng cưới" class="w-full h-full object-contain rounded-xl" />
+          <img id="gift-qr-img" src="/assets/images/qr-groom.png" alt="Mã VietQR mừng cưới" class="w-full h-full object-contain rounded-xl" />
         </div>
 
         <div class="mt-5 space-y-1.5 text-[13px]">
@@ -1204,14 +1204,14 @@
 
       // Album 8 ảnh cưới chính thức đã tối ưu (?v=3)
       gallery: [
-        { src: "./assets/images/gallery-02.jpg?v=3", caption: "Khoảnh khắc tinh khôi trong studio", layout: "portrait" },
-        { src: "./assets/images/gallery-04.jpg?v=3", caption: "Nét ngọt ngào ngày chung đôi", layout: "portrait" },
-        { src: "./assets/images/gallery-03.jpg?v=3", caption: "Ánh nhìn dịu dàng sau lớp voan trắng", layout: "wide" },
-        { src: "./assets/images/gallery-06.jpg?v=3", caption: "Bên chuyến xe thanh xuân giữa đồi gió", layout: "portrait" },
-        { src: "./assets/images/gallery-07.jpg?v=3", caption: "Dưới làn voan nắng chiều", layout: "portrait" },
-        { src: "./assets/images/gallery-08.jpg?v=3", caption: "Nắng chiều dịu êm bên bến sông", layout: "wide" },
-        { src: "./assets/images/gallery-10.jpg?v=3", caption: "Hẹn ước trăm năm giữa hàng thông xanh", layout: "portrait" },
-        { src: "./assets/images/gallery-12.jpg?v=3", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
+        { src: "/assets/images/gallery-02.jpg?v=3", caption: "Khoảnh khắc tinh khôi trong studio", layout: "portrait" },
+        { src: "/assets/images/gallery-04.jpg?v=3", caption: "Nét ngọt ngào ngày chung đôi", layout: "portrait" },
+        { src: "/assets/images/gallery-03.jpg?v=3", caption: "Ánh nhìn dịu dàng sau lớp voan trắng", layout: "wide" },
+        { src: "/assets/images/gallery-06.jpg?v=3", caption: "Bên chuyến xe thanh xuân giữa đồi gió", layout: "portrait" },
+        { src: "/assets/images/gallery-07.jpg?v=3", caption: "Dưới làn voan nắng chiều", layout: "portrait" },
+        { src: "/assets/images/gallery-08.jpg?v=3", caption: "Nắng chiều dịu êm bên bến sông", layout: "wide" },
+        { src: "/assets/images/gallery-10.jpg?v=3", caption: "Hẹn ước trăm năm giữa hàng thông xanh", layout: "portrait" },
+        { src: "/assets/images/gallery-12.jpg?v=3", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
       ],
 
       // Lời chúc mẫu cho Sổ Lưu Bút (Dạng bưu thiếp)
@@ -1227,13 +1227,13 @@
           bankName: "Techcombank (Mẫu — Vui lòng cập nhật STK thật)",
           accountNumber: "190368689999",
           accountHolder: "NGUYEN CONG TRANG",
-          qrImage: "./assets/images/qr-groom.png"
+          qrImage: "/assets/images/qr-groom.png"
         },
         bride: {
           bankName: "Vietcombank (Mẫu — Vui lòng cập nhật STK thật)",
           accountNumber: "001100886868",
           accountHolder: "HUYNH THI KIM PHUNG",
-          qrImage: "./assets/images/qr-bride.png"
+          qrImage: "/assets/images/qr-bride.png"
         }
       },
 
@@ -1242,8 +1242,153 @@
 
       // Nhạc nền: Đã bật bài "50 Năm Về Sau" (assets/audio/50-nam-ve-sau.mp3)
       musicTitle: "50 Năm Về Sau",
-      musicUrl: "./assets/audio/50-nam-ve-sau.mp3"
+      musicUrl: "/assets/audio/50-nam-ve-sau.mp3"
     };
+
+    const EVENT_PRESETS = {
+      "dinh-hon": {
+        eventKey: "dinh-hon",
+        eventLabel: "Đính hôn (01.01.2027)",
+        brideFirst: true,
+        defaultGiftSide: "bride",
+        pageTitle: "Thiệp Mời Lễ Đính Hôn — Kim Phụng & Công Trạng | 01.01.2027",
+        calendarTitle: "Lễ Đính Hôn Kim Phụng & Công Trạng",
+        envelopeTopLabel: "Lễ Đính Hôn",
+        mastheadLabel: "Engagement Invitation",
+        envelopeDayNumber: "01",
+        envelopeDate: "01 · 01 · 2027",
+        envelopeVenueLine: "11:00 · Tư Gia Nhà Gái",
+        announcementHeading: "Trân trọng báo tin Lễ Đính Hôn của con chúng tôi",
+        city: "Gia Lai",
+        weddingDate: "2027-01-01T11:00:00+07:00",
+        weddingEndDate: "2027-01-01T14:30:00+07:00",
+        heroShortDate: "01.01.2027",
+        weddingDateDisplay: "Thứ Sáu · 01 . 01 . 2027",
+        lunarDateDisplay: "Nhằm ngày 24 tháng 11 năm Bính Ngọ",
+        rsvpDeadline: "25.12.2026",
+        venueName: "Tư Gia Nhà Gái",
+        venueAddress: "Liễu An, Hoài Nhơn Bắc, Gia Lai",
+        mapsUrl:
+          "https://www.google.com/maps/search/?api=1&query=Li%E1%BB%85u+An,+Ho%C3%A0i+Nh%C6%A1n+B%E1%BA%AFc,+Gia+Lai",
+        events: [
+          {
+            title: "Lễ Đính Hôn",
+            time: "08:00",
+            dateLabel: "Thứ Sáu, 01/01/2027",
+            note: "Tư gia · Liễu An, Hoài Nhơn Bắc, Gia Lai"
+          },
+          {
+            title: "Tiệc Chung Vui",
+            time: "11:00",
+            dateLabel: "Thứ Sáu, 01/01/2027",
+            note: "Tư Gia Nhà Gái · Liễu An, Hoài Nhơn Bắc, Gia Lai"
+          }
+        ]
+      },
+      "nha-trai": {
+        eventKey: "nha-trai",
+        eventLabel: "Nhà trai (09.01.2027)",
+        brideFirst: false,
+        defaultGiftSide: "groom",
+        pageTitle: "Thiệp Mời Cưới — Công Trạng & Kim Phụng | 09.01.2027",
+        calendarTitle: "Lễ Thành Hôn Công Trạng & Kim Phụng",
+        envelopeTopLabel: "The Wedding",
+        mastheadLabel: "Wedding Invitation",
+        envelopeDayNumber: "09",
+        envelopeDate: "09 · 01 · 2027",
+        envelopeVenueLine: "11:00 · Sân Vận Động Phường Hoài Nhơn Bắc",
+        announcementHeading: "Trân trọng báo tin Lễ Thành Hôn của con chúng tôi",
+        city: "Gia Lai",
+        weddingDate: "2027-01-09T11:00:00+07:00",
+        weddingEndDate: "2027-01-09T14:30:00+07:00",
+        heroShortDate: "09.01.2027",
+        weddingDateDisplay: "Thứ Bảy · 09 . 01 . 2027",
+        lunarDateDisplay: "Nhằm ngày 02 tháng 12 năm Bính Ngọ",
+        rsvpDeadline: "01.01.2027",
+        venueName: "Sân Vận Động Phường Hoài Nhơn Bắc",
+        venueAddress: "Hoài Nhơn Bắc, Gia Lai",
+        mapsUrl:
+          "https://www.google.com/maps/search/?api=1&query=S%C3%A2n+V%E1%BA%ADn+%C4%90%E1%BB%99ng+Ph%C6%B0%E1%BB%9Dng+Ho%C3%A0i+Nh%C6%A1n+B%E1%BA%AFc,+Gia+Lai",
+        events: [
+          {
+            title: "Lễ Thành Hôn",
+            time: "08:00",
+            dateLabel: "Thứ Bảy, 09/01/2027",
+            note: "Tư gia · Gia An, Hoài Nhơn Bắc, Gia Lai"
+          },
+          {
+            title: "Tiệc Cưới Chung Vui",
+            time: "11:00",
+            dateLabel: "Thứ Bảy, 09/01/2027",
+            note: "Sân Vận Động Phường Hoài Nhơn Bắc, Gia Lai"
+          }
+        ]
+      },
+      "bao-hy": {
+        eventKey: "bao-hy",
+        eventLabel: "Báo hỷ (17.01.2027)",
+        brideFirst: false,
+        defaultGiftSide: "groom",
+        pageTitle: "Thiệp Mời Lễ Báo Hỷ — Công Trạng & Kim Phụng | 17.01.2027",
+        calendarTitle: "Tiệc Báo Hỷ Công Trạng & Kim Phụng",
+        envelopeTopLabel: "Lễ Báo Hỷ",
+        mastheadLabel: "Wedding Reception",
+        envelopeDayNumber: "17",
+        envelopeDate: "17 · 01 · 2027",
+        envelopeVenueLine: "18:00 · Khu Du Lịch Tân Cảng",
+        announcementHeading: "Trân trọng báo tin Lễ Báo Hỷ của con chúng tôi",
+        city: "TP. Hồ Chí Minh",
+        weddingDate: "2027-01-17T18:00:00+07:00",
+        weddingEndDate: "2027-01-17T21:30:00+07:00",
+        heroShortDate: "17.01.2027",
+        weddingDateDisplay: "Chủ Nhật · 17 . 01 . 2027",
+        lunarDateDisplay: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+        rsvpDeadline: "10.01.2027",
+        venueName: "Khu Du Lịch Tân Cảng",
+        venueAddress: "A100 Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh",
+        mapsUrl:
+          "https://www.google.com/maps/search/?api=1&query=Khu+Du+L%E1%BB%8Bch+T%C3%A2n+C%E1%BA%A3ng,+A100+Ung+V%C4%83n+Khi%C3%AAm,+Th%E1%BA%A1nh+M%E1%BB%B9+T%C3%A2y,+TP.+H%E1%BB%93+Ch%C3%AD+Minh",
+        events: [
+          {
+            title: "Đón Khách",
+            time: "17:00",
+            dateLabel: "Chủ Nhật, 17/01/2027",
+            note: "Khu Du Lịch Tân Cảng · A100 Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP.HCM"
+          },
+          {
+            title: "Khai Tiệc Báo Hỷ",
+            time: "18:00",
+            dateLabel: "Chủ Nhật, 17/01/2027",
+            note: "Khu Du Lịch Tân Cảng · TP. Hồ Chí Minh"
+          }
+        ]
+      }
+    };
+
+    function resolveActiveEventKey() {
+      const ssrKey = (document.documentElement.getAttribute("data-event") || "").trim().toLowerCase();
+      if (ssrKey && Object.prototype.hasOwnProperty.call(EVENT_PRESETS, ssrKey)) {
+        return ssrKey;
+      }
+
+      const path = (window.location.pathname || "/").replace(/\/+$/, "").toLowerCase() || "/";
+      if (path === "/dinh-hon") return "dinh-hon";
+      if (path === "/bao-hy") return "bao-hy";
+      if (path === "/nha-trai") return "nha-trai";
+
+      const queryKey = (new URLSearchParams(window.location.search).get("event") || "").trim().toLowerCase();
+      if (queryKey && Object.prototype.hasOwnProperty.call(EVENT_PRESETS, queryKey)) {
+        return queryKey;
+      }
+
+      return "nha-trai";
+    }
+
+    function applyActiveEventPreset() {
+      const key = resolveActiveEventKey();
+      const preset = EVENT_PRESETS[key] || EVENT_PRESETS["nha-trai"];
+      Object.assign(WEDDING_CONFIG, preset);
+    }
 
     /* =========================================================================
        0. INTERACTIVE ENVELOPE OPENING CONTROLLER
@@ -1285,11 +1430,16 @@
        1. HYDRATE DOM FROM WEDDING_CONFIG
        ========================================================================= */
     function hydrateFromConfig() {
+      const brideFirst = Boolean(WEDDING_CONFIG.brideFirst);
       const bindMap = {
         groomName: WEDDING_CONFIG.groomName,
         brideName: WEDDING_CONFIG.brideName,
-        groomFullName: WEDDING_CONFIG.groomFullName,
-        brideFullName: WEDDING_CONFIG.brideFullName,
+        primaryName: brideFirst ? WEDDING_CONFIG.brideName : WEDDING_CONFIG.groomName,
+        secondaryName: brideFirst ? WEDDING_CONFIG.groomName : WEDDING_CONFIG.brideName,
+        primaryFullName: brideFirst ? WEDDING_CONFIG.brideFullName : WEDDING_CONFIG.groomFullName,
+        secondaryFullName: brideFirst ? WEDDING_CONFIG.groomFullName : WEDDING_CONFIG.brideFullName,
+        primaryRole: brideFirst ? "Quý Nữ" : "Quý Nam",
+        secondaryRole: brideFirst ? "Quý Nam" : "Quý Nữ",
         monogram: WEDDING_CONFIG.monogram,
         city: WEDDING_CONFIG.city,
         heroShortDate: WEDDING_CONFIG.heroShortDate,
@@ -1297,6 +1447,12 @@
         lunarDateDisplay: WEDDING_CONFIG.lunarDateDisplay,
         rsvpDeadline: WEDDING_CONFIG.rsvpDeadline,
         invitationMessage: WEDDING_CONFIG.invitationMessage,
+        envelopeTopLabel: WEDDING_CONFIG.envelopeTopLabel || "The Wedding",
+        mastheadLabel: WEDDING_CONFIG.mastheadLabel || "Wedding Invitation",
+        envelopeDayNumber: WEDDING_CONFIG.envelopeDayNumber || "09",
+        envelopeDate: WEDDING_CONFIG.envelopeDate || "09 · 01 · 2027",
+        envelopeVenueLine: WEDDING_CONFIG.envelopeVenueLine || `11:00 · ${WEDDING_CONFIG.venueName}`,
+        announcementHeading: WEDDING_CONFIG.announcementHeading || "Trân trọng báo tin Lễ Thành Hôn của con chúng tôi",
         groomFather: WEDDING_CONFIG.families.groom.father,
         groomMother: WEDDING_CONFIG.families.groom.mother,
         groomAddress: WEDDING_CONFIG.families.groom.address,
@@ -1313,6 +1469,33 @@
           el.textContent = bindMap[key];
         }
       });
+
+      const familiesGrid = document.getElementById("families-grid");
+      const groomCard = document.getElementById("family-groom-card");
+      const brideCard = document.getElementById("family-bride-card");
+      if (familiesGrid && groomCard && brideCard) {
+        if (brideFirst) {
+          familiesGrid.insertBefore(brideCard, groomCard);
+          brideCard.classList.remove("reveal-right");
+          brideCard.classList.add("reveal-left");
+          brideCard.style.removeProperty("--reveal-delay");
+          groomCard.classList.remove("reveal-left");
+          groomCard.classList.add("reveal-right");
+          groomCard.style.setProperty("--reveal-delay", "80ms");
+        } else {
+          familiesGrid.insertBefore(groomCard, brideCard);
+          groomCard.classList.remove("reveal-right");
+          groomCard.classList.add("reveal-left");
+          groomCard.style.removeProperty("--reveal-delay");
+          brideCard.classList.remove("reveal-left");
+          brideCard.classList.add("reveal-right");
+          brideCard.style.setProperty("--reveal-delay", "80ms");
+        }
+      }
+
+      if (WEDDING_CONFIG.pageTitle && !getSsrGuestName()) {
+        document.title = WEDDING_CONFIG.pageTitle;
+      }
 
       // Render Centered Two-Column Schedule
       const eventsList = document.getElementById("events-list");
@@ -1545,10 +1728,13 @@
     }
 
     function buildGoogleCalendarUrl() {
-      const title = `Lễ Cưới ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`;
+      const brideFirst = Boolean(WEDDING_CONFIG.brideFirst);
+      const firstFull = brideFirst ? WEDDING_CONFIG.brideFullName : WEDDING_CONFIG.groomFullName;
+      const secondFull = brideFirst ? WEDDING_CONFIG.groomFullName : WEDDING_CONFIG.brideFullName;
+      const title = WEDDING_CONFIG.calendarTitle || `Lễ Cưới ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`;
       const start = toUtcCompact(WEDDING_CONFIG.weddingDate);
       const end = toUtcCompact(WEDDING_CONFIG.weddingEndDate);
-      const details = `Trân trọng kính mời bạn đến chung vui cùng gia đình ${WEDDING_CONFIG.groomFullName} & ${WEDDING_CONFIG.brideFullName}.`;
+      const details = `Trân trọng kính mời bạn đến chung vui cùng gia đình ${firstFull} & ${secondFull}.`;
       const location = `${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}`;
 
       const qs = new URLSearchParams({
@@ -2205,7 +2391,7 @@
         submitText.textContent = "Đang gửi xác nhận...";
 
         try {
-          await submitRSVP({ name, attend, guests, wish });
+          await submitRSVP({ name, attend, guests, wish, event: WEDDING_CONFIG.eventLabel || "" });
           if (wish) {
             addGuestbookEntry(name, wish, attend);
             if (isGoogleScriptConfigured()) {
@@ -2252,7 +2438,7 @@
       const numberEl = document.getElementById("gift-account-number");
       const copyBtn = document.getElementById("btn-copy-stk");
 
-      let activeSide = "groom";
+      let activeSide = WEDDING_CONFIG.defaultGiftSide || "groom";
 
       function renderBank(side) {
         activeSide = side;
@@ -2917,6 +3103,7 @@
        BOOTSTRAP
        ========================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
+      applyActiveEventPreset();
       hydrateFromConfig();
       initGuestPersonalization();
       initWeddingCalendar();
