@@ -10,7 +10,7 @@
   <!-- Open Graph / Zalo & Messenger Share Preview -->
   <meta property="og:title" content="Thiệp Mời Cưới - Công Trạng &amp; Kim Phụng" />
   <meta property="og:description" content="Trân trọng kính mời bạn đến dự buổi tiệc chung vui cùng gia đình chúng tôi vào Thứ Bảy, 09.01.2027!" />
-  <meta property="og:image" content="https://congtrang-kimphung.pages.dev/assets/images/og-cover.jpg?v=3" />
+  <meta property="og:image" content="https://congtrang-kimphung.pages.dev/assets/images/og-cover.jpg?v=4" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thiệp Mời Cưới - Công Trạng &amp; Kim Phụng" />
   <meta name="twitter:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi!" />
-  <meta name="twitter:image" content="https://congtrang-kimphung.pages.dev/assets/images/og-cover.jpg?v=3" />
+  <meta name="twitter:image" content="https://congtrang-kimphung.pages.dev/assets/images/og-cover.jpg?v=4" />
 
   <!-- Minimalist SVG Monogram Favicon (T&P) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF9F5'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23646B50' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23242620' letter-spacing='1'%3ET%26P%3C/text%3E%3C/svg%3E" />
@@ -207,6 +207,33 @@
       transform: translate3d(0, 0, 0) scale(1.1);
     }
 
+    .desktop-cover-img {
+      will-change: transform;
+      transform: scale(1.03);
+    }
+
+    .desktop-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: #E6DFC5;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .desktop-nav-link.is-active {
+      color: #FAF9F5;
+      font-weight: 500;
+    }
+
+    .desktop-nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal,
       .reveal-up,
@@ -221,13 +248,16 @@
         opacity: 1;
         animation: none;
       }
-      .parallax-img {
+      .parallax-img,
+      .desktop-cover-img {
         transform: none;
       }
       .wax-seal-pulse {
         animation: none;
       }
-      #scroll-progress {
+      #scroll-progress,
+      #heart-fx-layer,
+      .touch-heart {
         display: none;
       }
     }
@@ -264,6 +294,40 @@
       100% { transform: scale(1); }
     }
     .heart-pop { animation: heartPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Floating Hearts on Touch & Swipe */
+    #heart-fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 70;
+    }
+
+    @keyframes touchHeartFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.35) rotate(var(--h-rot-start, -10deg));
+      }
+      18% {
+        opacity: var(--h-opacity, 0.85);
+        transform: translate3d(calc(var(--h-dx, 0px) * 0.25), calc(var(--h-dy, -56px) * 0.22), 0) scale(1.08) rotate(var(--h-rot-mid, 6deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--h-dx, 0px), var(--h-dy, -56px), 0) scale(0.72) rotate(var(--h-rot-end, 16deg));
+      }
+    }
+
+    .touch-heart {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 2px 6px rgba(196, 115, 115, 0.18));
+      animation: touchHeartFloat var(--h-dur, 950ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-olive/20 selection:text-charcoal overflow-hidden">
@@ -276,7 +340,7 @@
     aria-label="Phong bì thiệp mời cưới"
     class="fixed inset-0 z-[60] envelope-paper flex items-center justify-center p-4 sm:p-6"
   >
-    <div class="relative w-full max-w-[440px]">
+    <div class="relative w-full max-w-[440px] lg:max-w-[480px]">
       <!-- Outer Envelope Body -->
       <div class="envelope-card relative bg-ivory border border-olive/20 shadow-[0_28px_72px_rgba(36,38,32,0.16)] rounded-[28px] overflow-hidden">
         <!-- Decorative Top Flap Visual with Soft Curved V-Flap -->
@@ -340,11 +404,75 @@
   <!-- Top Scroll Progress Hairline -->
   <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 origin-left scale-x-0 bg-gradient-to-r from-olive via-sage to-champagne pointer-events-none"></div>
 
-  <!-- Centered Mobile-First Editorial Sheet -->
-  <main class="paper-sheet mx-auto w-full max-w-[540px] min-h-screen bg-ivory shadow-[0_0_60px_rgba(36,38,32,0.08)] sm:my-6 sm:rounded-[32px] sm:border sm:border-olive/10 relative overflow-x-clip">
+  <!-- Split-Screen Desktop Shell (Mobile stays 100% single-column) -->
+  <div id="page-shell" class="lg:grid lg:grid-cols-[minmax(420px,44%)_1fr] xl:grid-cols-[minmax(480px,46%)_1fr] lg:min-h-screen">
 
-    <!-- ==================== 1. HERO SECTION (EDITORIAL MAGAZINE COVER) ==================== -->
-    <header id="hero" class="relative px-5 sm:px-6 pt-6 pb-8 text-center">
+    <!-- ==================== DESKTOP LEFT STICKY EDITORIAL COVER ==================== -->
+    <aside
+      id="desktop-cover"
+      aria-label="Ảnh bìa thiệp cưới"
+      class="hidden lg:flex lg:sticky lg:top-0 lg:h-screen flex-col justify-between relative overflow-hidden bg-charcoal text-ivory select-none"
+    >
+      <img
+        id="desktop-cover-img"
+        src="./assets/images/hero.jpg?v=3"
+        alt="Ảnh cưới Công Trạng và Kim Phụng"
+        class="desktop-cover-img absolute inset-0 w-full h-full object-cover object-[center_30%]"
+        fetchpriority="high"
+      />
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 h-36 pointer-events-none" style="background: linear-gradient(to bottom, rgba(25, 27, 21, 0.72) 0%, rgba(25, 27, 21, 0.25) 60%, transparent 100%);"></div>
+      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[62%] pointer-events-none" style="background: linear-gradient(to top, rgba(25, 27, 21, 0.92) 0%, rgba(25, 27, 21, 0.68) 46%, rgba(25, 27, 21, 0.22) 78%, transparent 100%);"></div>
+      <div aria-hidden="true" class="absolute inset-5 rounded-[26px] border border-ivory/20 pointer-events-none"></div>
+
+      <!-- Top Editorial Masthead -->
+      <div class="relative z-10 px-9 pt-9 flex items-center justify-between text-[10.5px] uppercase tracking-[0.28em] text-ivory/90">
+        <span>Wedding Invitation</span>
+        <span data-bind="monogram" class="font-serif text-[16px] tracking-[0.22em] text-ivory font-semibold">T &amp; P</span>
+        <span data-bind="heroShortDate">09.01.2027</span>
+      </div>
+
+      <!-- Bottom Editorial Cover Details & Quick Navigation -->
+      <div class="relative z-10 px-9 pb-9">
+        <p class="hero-enter font-script text-[36px] xl:text-[42px] leading-none text-[#E6DFC5] mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]" style="--delay: 80ms;">Save the Date</p>
+        <h2 class="hero-enter font-serif text-[38px] xl:text-[46px] font-normal tracking-[0.02em] text-ivory leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" style="--delay: 160ms;">
+          <span data-bind="groomName">Công Trạng</span>
+          <span class="italic font-light text-[#E6DFC5] mx-1">&amp;</span>
+          <span data-bind="brideName">Kim Phụng</span>
+        </h2>
+        <p class="hero-enter mt-2 text-[11px] uppercase tracking-[0.26em] text-ivory/90" style="--delay: 220ms;">
+          <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
+          <span class="mx-2 text-[#E6DFC5]">•</span>
+          <span data-bind="city">Gia Lai</span>
+        </p>
+
+        <!-- Frosted Personalized Guest Card -->
+        <div class="hero-enter mt-4 bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-5 py-3.5 max-w-[420px] shadow-[0_10px_28px_rgba(0,0,0,0.22)]" style="--delay: 290ms;">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-[#E6DFC5]">Trân trọng kính mời</p>
+          <p id="desktop-guest-name" class="mt-0.5 font-serif italic text-[24px] xl:text-[26px] text-ivory leading-snug break-words">
+            Bạn &amp; Gia đình
+          </p>
+        </div>
+
+        <!-- Quick-Jump Navigation Bar -->
+        <nav aria-label="Điều hướng nhanh thiệp cưới" class="hero-enter mt-5 pt-4 border-t border-ivory/20 flex flex-wrap items-center gap-x-5 gap-y-2" style="--delay: 360ms;">
+          <a href="#story-quote" data-desktop-nav="story-quote" class="desktop-nav-link is-active text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lời ngỏ</a>
+          <a href="#families" data-desktop-nav="families" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Gia đình</a>
+          <a href="#countdown" data-desktop-nav="countdown" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lịch cưới</a>
+          <a href="#gallery" data-desktop-nav="gallery" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Album</a>
+          <a href="#rsvp" data-desktop-nav="rsvp" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Xác nhận</a>
+          <a href="#gift" data-desktop-nav="gift" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Mừng cưới</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT CONTENT COLUMN ==================== -->
+    <div id="desktop-content-col" class="lg:bg-stonebg lg:min-h-screen lg:px-8 xl:px-12 lg:py-8 lg:flex lg:justify-center lg:items-start">
+
+      <!-- Centered Mobile-First Editorial Sheet (Expands gracefully on Desktop) -->
+      <main class="paper-sheet mx-auto w-full max-w-[540px] min-h-screen bg-ivory shadow-[0_0_60px_rgba(36,38,32,0.08)] sm:my-6 sm:rounded-[32px] sm:border sm:border-olive/10 lg:my-0 lg:max-w-[660px] xl:max-w-[700px] lg:shadow-[0_18px_60px_rgba(36,38,32,0.07)] relative overflow-x-clip">
+
+        <!-- ==================== 1. HERO SECTION (MOBILE & TABLET EDITORIAL COVER) ==================== -->
+        <header id="hero" class="lg:hidden relative px-5 sm:px-6 pt-6 pb-8 text-center">
       <!-- Magazine Masthead -->
       <div class="hero-enter flex items-center justify-between text-[10.5px] uppercase tracking-[0.26em] text-taupe pb-3 border-b border-olive/12 mb-4" style="--delay: 0ms;">
         <span>Wedding Invitation</span>
@@ -374,7 +502,7 @@
           <div class="h-full w-full overflow-hidden rounded-t-[200px] rounded-b-[20px]">
             <img
               id="hero-parallax-img"
-              src="./assets/images/hero.jpg?v=2"
+              src="./assets/images/hero.jpg?v=3"
               alt="Ảnh cưới Công Trạng và Kim Phụng"
               class="parallax-img h-full w-full object-cover"
               fetchpriority="high"
@@ -405,12 +533,25 @@
       </a>
     </header>
 
+    <!-- Desktop Editorial Sheet Top Strip -->
+    <div class="hidden lg:flex items-center justify-between px-9 pt-7 pb-4 border-b border-olive/12">
+      <p class="text-[10.5px] uppercase tracking-[0.26em] text-taupe">
+        Thiệp Mời Chính Thức <span class="mx-2 text-olive">•</span> <span data-bind="venueAddress">Hoài Nhơn Bắc, Gia Lai</span>
+      </p>
+      <a
+        href="#rsvp"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream border border-olive/20 text-[10.5px] uppercase tracking-[0.18em] text-olive hover:bg-olive hover:text-ivory transition-colors"
+      >
+        <span>Xác nhận tham dự</span>
+      </a>
+    </div>
+
     <!-- ==================== 1B. POETIC CHAPTER INTERLUDE (EDITORIAL QUOTE) ==================== -->
-    <section id="story-quote" class="px-5 sm:px-6 py-7 bg-gradient-to-b from-ivory via-cream/65 to-ivory">
-      <div class="max-w-[430px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
-        <div class="reveal-left shrink-0 w-28 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[60px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
+    <section id="story-quote" class="scroll-mt-6 px-5 sm:px-6 lg:px-9 py-7 lg:py-9 bg-gradient-to-b from-ivory via-cream/65 to-ivory">
+      <div class="max-w-[430px] lg:max-w-[560px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5 lg:gap-7">
+        <div class="reveal-left shrink-0 w-28 lg:w-32 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[60px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
           <img
-            src="./assets/images/gallery-07.jpg?v=2"
+            src="./assets/images/gallery-07.jpg?v=3"
             alt="Khoảnh khắc dịu dàng dưới làn voan trắng"
             loading="lazy"
             class="w-full h-full object-cover rounded-t-[54px] rounded-b-[13px]"
@@ -427,7 +568,7 @@
     </section>
 
     <!-- ==================== 2. THÔNG TIN GIA ĐÌNH & LỜI NGỎ ==================== -->
-    <section id="families" class="px-5 sm:px-6 py-8 text-center">
+    <section id="families" class="scroll-mt-6 px-5 sm:px-6 lg:px-9 py-8 lg:py-10 text-center">
       <!-- Minimalist Botanical Divider -->
       <div class="reveal-scale flex justify-center mb-3" aria-hidden="true">
         <svg id="olive-parallax" class="w-9 h-9 text-olive/80 will-change-transform" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -466,7 +607,7 @@
       </div>
 
       <!-- Formal Announcement -->
-      <div class="mt-6 max-w-[430px] mx-auto">
+      <div class="mt-6 max-w-[430px] lg:max-w-[520px] mx-auto">
         <div class="reveal-up">
           <p class="text-[11.5px] uppercase tracking-[0.2em] text-taupe">Trân trọng báo tin Lễ Thành Hôn của con chúng tôi</p>
           <div class="mt-2.5">
@@ -524,13 +665,13 @@
         </div>
       </div>
 
-      <p class="reveal-up mt-5 max-w-[430px] mx-auto text-[13.5px] leading-[1.75] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
+      <p class="reveal-up mt-5 max-w-[430px] lg:max-w-[520px] mx-auto text-[13.5px] leading-[1.75] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
         Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!
       </p>
     </section>
 
     <!-- ==================== 3. LỊCH THÁNG KOREAN EDITORIAL & ĐỒNG HỒ ĐẾM NGƯỢC ==================== -->
-    <section id="countdown" class="mx-3 rounded-[28px] px-4 py-8 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
+    <section id="countdown" class="scroll-mt-6 mx-3 lg:mx-6 rounded-[28px] px-4 lg:px-8 py-8 lg:py-10 bg-gradient-to-b from-cream/55 via-cream/85 to-cream/55 border border-olive/10 text-center">
       <div class="reveal-up">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Đánh dấu ngày trọng đại</p>
         <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Tháng 01 · 2027</h2>
@@ -538,7 +679,7 @@
       </div>
 
       <!-- Minimalist Korean Monthly Calendar Card -->
-      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-4 mx-auto max-w-[360px] bg-ivory/95 border border-olive/15 px-4 py-4 rounded-[22px]">
+      <div id="wedding-calendar-card" class="reveal-scale soft-card mt-4 mx-auto max-w-[360px] lg:max-w-[400px] bg-ivory/95 border border-olive/15 px-4 py-4 rounded-[22px]">
         <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 pb-2 border-b border-olive/12 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
           <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="text-olive">CN</span>
         </div>
@@ -581,7 +722,7 @@
     </div>
 
     <!-- ==================== 5. ALBUM ẢNH CƯỚI (ORGANIC EDITORIAL GALLERY + LIGHTBOX) ==================== -->
-    <section id="gallery" class="px-5 sm:px-6 py-7">
+    <section id="gallery" class="scroll-mt-6 px-5 sm:px-6 lg:px-9 py-7 lg:py-9">
       <div class="reveal-up text-center">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Khoảnh khắc kỷ niệm</p>
         <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Album Ảnh Cưới</h2>
@@ -589,13 +730,13 @@
       </div>
 
       <!-- Editorial Gallery Grid (8 ảnh đã chỉnh màu đồng bộ) -->
-      <div id="gallery-grid" class="mt-5 grid grid-cols-2 gap-3">
+      <div id="gallery-grid" class="mt-5 grid grid-cols-2 gap-3 lg:gap-4">
         <!-- Hydrated dynamically from WEDDING_CONFIG.gallery with loading="lazy" -->
       </div>
     </section>
 
     <!-- ==================== 6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT LỜI CHÚC ==================== -->
-    <section id="rsvp" class="mx-3 rounded-[28px] px-4 sm:px-5 py-8 bg-gradient-to-b from-cream/55 via-cream/80 to-cream/55 border border-olive/10">
+    <section id="rsvp" class="scroll-mt-6 mx-3 lg:mx-6 rounded-[28px] px-4 sm:px-5 lg:px-8 py-8 lg:py-10 bg-gradient-to-b from-cream/55 via-cream/80 to-cream/55 border border-olive/10">
       <div class="reveal-up text-center">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Phản hồi tham dự</p>
         <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Xác Nhận &amp; Gửi Lời Chúc</h2>
@@ -789,7 +930,7 @@
     </section>
 
     <!-- ==================== 7. MỪNG CƯỚI (WEDDING GIFT) ==================== -->
-    <section id="gift" class="px-5 sm:px-6 py-8 text-center">
+    <section id="gift" class="scroll-mt-6 px-5 sm:px-6 lg:px-9 py-8 lg:py-10 text-center">
       <div class="reveal-up">
         <p class="text-[11px] uppercase tracking-[0.28em] text-taupe">Hộp mừng cưới</p>
         <h2 class="mt-1 font-serif text-[29px] font-normal text-charcoal">Gửi Trao Yêu Thương</h2>
@@ -820,7 +961,7 @@
     </div>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="reveal-up px-6 py-7 text-center bg-ivory">
+    <footer class="reveal-up px-6 lg:px-9 py-7 lg:py-9 text-center bg-ivory">
       <p class="font-script text-[32px] text-olive leading-none">Thank You</p>
       <p class="mt-1.5 font-serif text-[22px] text-charcoal">
         <span data-bind="groomName">Công Trạng</span> &amp; <span data-bind="brideName">Kim Phụng</span>
@@ -836,10 +977,12 @@
       </button>
     </footer>
 
-  </main>
+      </main>
+    </div>
+  </div>
 
   <!-- ==================== 8. FLOATING QUICK CONTROLS (SCROLL TOP + AUDIO) ==================== -->
-  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+  <div class="fixed bottom-5 right-5 lg:bottom-7 lg:right-7 z-40 flex flex-col items-end gap-2.5">
     <button
       id="btn-scroll-top"
       type="button"
@@ -1059,16 +1202,16 @@
         }
       ],
 
-      // Album 8 ảnh cưới đã chỉnh màu Warm Ivory & Muted Sage (?v=2)
+      // Album 8 ảnh cưới chính thức đã tối ưu (?v=3)
       gallery: [
-        { src: "./assets/images/gallery-02.jpg?v=2", caption: "Khoảnh khắc tinh khôi trong studio", layout: "portrait" },
-        { src: "./assets/images/gallery-04.jpg?v=2", caption: "Nét dịu dàng ngày chung đôi", layout: "portrait" },
-        { src: "./assets/images/gallery-03.jpg?v=2", caption: "Ánh nhìn dịu dàng sau lớp voan trắng", layout: "wide" },
-        { src: "./assets/images/gallery-06.jpg?v=2", caption: "Bên chuyến xe thanh xuân giữa đồi gió", layout: "portrait" },
-        { src: "./assets/images/gallery-07.jpg?v=2", caption: "Dưới làn voan nắng chiều", layout: "portrait" },
-        { src: "./assets/images/gallery-08.jpg?v=2", caption: "Nắm tay nhau đi qua triền cỏ xanh", layout: "wide" },
-        { src: "./assets/images/gallery-10.jpg?v=2", caption: "Tà váy trắng giữa hàng thông", layout: "portrait" },
-        { src: "./assets/images/gallery-12.jpg?v=2", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
+        { src: "./assets/images/gallery-02.jpg?v=3", caption: "Khoảnh khắc tinh khôi trong studio", layout: "portrait" },
+        { src: "./assets/images/gallery-04.jpg?v=3", caption: "Nét ngọt ngào ngày chung đôi", layout: "portrait" },
+        { src: "./assets/images/gallery-03.jpg?v=3", caption: "Ánh nhìn dịu dàng sau lớp voan trắng", layout: "wide" },
+        { src: "./assets/images/gallery-06.jpg?v=3", caption: "Bên chuyến xe thanh xuân giữa đồi gió", layout: "portrait" },
+        { src: "./assets/images/gallery-07.jpg?v=3", caption: "Dưới làn voan nắng chiều", layout: "portrait" },
+        { src: "./assets/images/gallery-08.jpg?v=3", caption: "Nắng chiều dịu êm bên bến sông", layout: "wide" },
+        { src: "./assets/images/gallery-10.jpg?v=3", caption: "Hẹn ước trăm năm giữa hàng thông xanh", layout: "portrait" },
+        { src: "./assets/images/gallery-12.jpg?v=3", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
       ],
 
       // Lời chúc mẫu cho Sổ Lưu Bút (Dạng bưu thiếp)
@@ -1237,7 +1380,7 @@
     }
 
     function setGuestLoadingState(isLoading) {
-      ["guest-name", "envelope-guest-name"].forEach((elId) => {
+      ["guest-name", "envelope-guest-name", "desktop-guest-name"].forEach((elId) => {
         const el = document.getElementById(elId);
         if (!el) return;
         el.classList.add("transition-opacity", "duration-300");
@@ -1254,11 +1397,13 @@
       const cleanGuest = String(name || "").trim().slice(0, 80);
       const guestEl = document.getElementById("guest-name");
       const envelopeGuestEl = document.getElementById("envelope-guest-name");
+      const desktopGuestEl = document.getElementById("desktop-guest-name");
       const rsvpNameInput = document.getElementById("rsvp-name");
 
       const displayName = cleanGuest || "Bạn & Gia đình";
       if (guestEl) guestEl.textContent = displayName;
       if (envelopeGuestEl) envelopeGuestEl.textContent = displayName;
+      if (desktopGuestEl) desktopGuestEl.textContent = displayName;
 
       if (cleanGuest && rsvpNameInput && (!rsvpNameInput.value || rsvpNameInput.dataset.autoFilled === "1")) {
         rsvpNameInput.value = cleanGuest;
@@ -1289,7 +1434,7 @@
         if (cached) {
           applyGuestName(cached);
         } else {
-          ["guest-name", "envelope-guest-name"].forEach((elId) => {
+          ["guest-name", "envelope-guest-name", "desktop-guest-name"].forEach((elId) => {
             const el = document.getElementById(elId);
             if (el) el.textContent = "···";
           });
@@ -1797,7 +1942,7 @@
       countEl.textContent = `${entries.length} lời chúc`;
 
       listEl.className = guestbookExpanded
-        ? "grid grid-cols-1 gap-3.5"
+        ? "grid grid-cols-1 lg:grid-cols-2 gap-3.5"
         : "no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth";
 
       if (navEl) {
@@ -1817,7 +1962,7 @@
         const card = document.createElement("article");
         card.setAttribute("data-postcard", String(idx));
         card.className = `${
-          guestbookExpanded ? "w-full" : "w-[86%] sm:w-[82%] shrink-0 snap-center"
+          guestbookExpanded ? "w-full" : "w-[86%] sm:w-[82%] lg:w-[74%] shrink-0 snap-center"
         } relative overflow-hidden bg-ivory/95 border border-olive/15 shadow-[0_10px_30px_rgba(36,38,32,0.055)] rounded-[24px] p-5 flex flex-col justify-between min-h-[196px]`;
 
         // Delicate top horizontal olive ribbon accent
@@ -2499,6 +2644,7 @@
       const progressBar = document.getElementById("scroll-progress");
       const heroSection = document.getElementById("hero");
       const heroImg = document.getElementById("hero-parallax-img");
+      const desktopCoverImg = document.getElementById("desktop-cover-img");
       const oliveIcon = document.getElementById("olive-parallax");
       const scrollTopBtn = document.getElementById("btn-scroll-top");
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2530,12 +2676,18 @@
           scrollTopBtn.classList.toggle("translate-y-2", !showBtn);
         }
 
-        if (heroSection && heroImg) {
+        if (heroSection && heroImg && heroSection.offsetParent !== null) {
           const rect = heroSection.getBoundingClientRect();
           if (rect.bottom > -40 && rect.top < window.innerHeight + 40) {
             const offset = Math.max(-18, Math.min(20, scrollTop * 0.065));
             heroImg.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(1.1)`;
           }
+        }
+
+        if (desktopCoverImg && desktopCoverImg.offsetParent !== null && maxScroll > 0) {
+          const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+          const scale = 1.03 + progress * 0.05;
+          desktopCoverImg.style.transform = `scale(${scale.toFixed(4)})`;
         }
 
         if (oliveIcon) {
@@ -2563,6 +2715,204 @@
       updateMotion();
     }
 
+    function initDesktopNav() {
+      const links = Array.from(document.querySelectorAll("a[data-desktop-nav]"));
+      if (!links.length) return;
+
+      const sectionIds = ["story-quote", "families", "countdown", "gallery", "rsvp", "gift"];
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNav(activeId) {
+        links.forEach((link) => {
+          const isMatch = link.getAttribute("data-desktop-nav") === activeId;
+          link.classList.toggle("is-active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("data-desktop-nav");
+          if (targetId) setActiveNav(targetId);
+        });
+      });
+
+      if (!("IntersectionObserver" in window) || !sections.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function initTouchHeartEffect() {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      let layer = document.getElementById("heart-fx-layer");
+      if (!layer) {
+        layer = document.createElement("div");
+        layer.id = "heart-fx-layer";
+        layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);
+      }
+
+      const PALETTE = ["#D48A8A", "#E3A5A5", "#C47373", "#BFA67A", "#C9958B"];
+      const HEART_PATH = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+      const MAX_HEARTS = 28;
+      let activeHearts = 0;
+
+      let lastTrailX = -999;
+      let lastTrailY = -999;
+      let lastTrailTime = 0;
+      let lastTouchTapTime = 0;
+
+      function isFormField(target) {
+        return Boolean(target && target.closest && target.closest("input, textarea, select, option"));
+      }
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function spawnHeart(x, y, options = {}) {
+        if (activeHearts >= MAX_HEARTS) return;
+
+        const isTrail = Boolean(options.trail);
+        const size = Math.round(isTrail ? rand(11, 16) : rand(12, 19));
+        const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        const isOutline = Math.random() < 0.25;
+        const dur = Math.round(rand(820, 1120));
+        const dx = rand(-22, 22);
+        const dy = rand(-74, -44);
+        const rotStart = rand(-18, 18);
+        const rotMid = rotStart + rand(-12, 12);
+        const rotEnd = rotMid + rand(-18, 18);
+        const opacity = rand(0.72, 0.92).toFixed(2);
+
+        const el = document.createElement("span");
+        el.className = "touch-heart";
+        el.style.left = `${(x - size / 2).toFixed(1)}px`;
+        el.style.top = `${(y - size / 2).toFixed(1)}px`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.color = color;
+        el.style.setProperty("--h-dx", `${dx.toFixed(1)}px`);
+        el.style.setProperty("--h-dy", `${dy.toFixed(1)}px`);
+        el.style.setProperty("--h-rot-start", `${rotStart.toFixed(1)}deg`);
+        el.style.setProperty("--h-rot-mid", `${rotMid.toFixed(1)}deg`);
+        el.style.setProperty("--h-rot-end", `${rotEnd.toFixed(1)}deg`);
+        el.style.setProperty("--h-opacity", opacity);
+        el.style.setProperty("--h-dur", `${dur}ms`);
+
+        const svgAttrs = isOutline
+          ? 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"'
+          : 'fill="currentColor"';
+        el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" ${svgAttrs} aria-hidden="true"><path d="${HEART_PATH}"/></svg>`;
+
+        let cleaned = false;
+        function cleanup() {
+          if (cleaned) return;
+          cleaned = true;
+          if (el.parentNode) el.parentNode.removeChild(el);
+          activeHearts = Math.max(0, activeHearts - 1);
+        }
+
+        activeHearts += 1;
+        el.addEventListener("animationend", cleanup, { once: true });
+        window.setTimeout(cleanup, dur + 150);
+        layer.appendChild(el);
+      }
+
+      function spawnBurst(x, y, count) {
+        const delays = [0, 65, 130];
+        for (let i = 0; i < count; i += 1) {
+          const ox = i === 0 ? 0 : rand(-10, 10);
+          const oy = i === 0 ? 0 : rand(-10, 10);
+          const delay = delays[i] || i * 65;
+          if (delay === 0) {
+            spawnHeart(x + ox, y + oy);
+          } else {
+            window.setTimeout(() => spawnHeart(x + ox, y + oy), delay);
+          }
+        }
+      }
+
+      function maybeSpawnTrail(x, y) {
+        const now = Date.now();
+        if (now - lastTrailTime < 70) return;
+        if (Math.hypot(x - lastTrailX, y - lastTrailY) < 42) return;
+        lastTrailTime = now;
+        lastTrailX = x;
+        lastTrailY = y;
+        spawnHeart(x, y, { trail: true });
+      }
+
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          if (isFormField(e.target)) return;
+          const t = e.touches && e.touches[0];
+          if (!t) return;
+          lastTouchTapTime = Date.now();
+          lastTrailX = t.clientX;
+          lastTrailY = t.clientY;
+          lastTrailTime = lastTouchTapTime;
+          spawnBurst(t.clientX, t.clientY, 2);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          const t = e.touches && e.touches[0];
+          if (!t) return;
+          maybeSpawnTrail(t.clientX, t.clientY);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "pointerdown",
+        (e) => {
+          if (e.pointerType === "touch") return;
+          if (Date.now() - lastTouchTapTime < 500) return;
+          if (e.button !== 0 || isFormField(e.target)) return;
+          lastTrailX = e.clientX;
+          lastTrailY = e.clientY;
+          lastTrailTime = Date.now();
+          spawnBurst(e.clientX, e.clientY, 3);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "pointermove",
+        (e) => {
+          if (e.pointerType === "touch") return;
+          if (e.buttons === 1) {
+            maybeSpawnTrail(e.clientX, e.clientY);
+          }
+        },
+        { passive: true }
+      );
+    }
+
     /* =========================================================================
        BOOTSTRAP
        ========================================================================= */
@@ -2578,6 +2928,8 @@
       initEnvelopeOverlay(audioController);
       initScrollReveal();
       initScrollMotion();
+      initDesktopNav();
+      initTouchHeartEffect();
     });
   </script>
 </body>

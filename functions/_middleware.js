@@ -82,6 +82,12 @@ function rewriteInvitationHtml(response, guestName, source) {
         el.setAttribute("data-ssr-guest", guestName);
       }
     })
+    .on("#desktop-guest-name", {
+      element(el) {
+        el.setInnerContent(guestName);
+        el.setAttribute("data-ssr-guest", guestName);
+      }
+    })
     .on("#rsvp-name", {
       element(el) {
         el.setAttribute("value", guestName);
