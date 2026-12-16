@@ -455,7 +455,7 @@
           </div>
           <div id="desktop-dresscode-card" class="hidden shrink-0 flex-col items-center justify-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-3 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
             <p class="text-[9px] uppercase tracking-[0.22em] text-[#E6DFC5] whitespace-nowrap">Dress Code</p>
-            <div id="desktop-dresscode-dots" class="mt-1.5 flex items-center justify-center gap-1.5"></div>
+            <div id="desktop-dresscode-dots" class="mt-1.5 flex items-center justify-center gap-2"></div>
           </div>
         </div>
 
@@ -718,11 +718,11 @@ Rất hân hạnh được đón tiếp!</p>
       </p>
 
       <!-- Event-Specific Dress Code Pill (Shown only on /bao-hy) -->
-      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-3.5 mx-auto w-fit max-w-full bg-ivory/90 border border-olive/15 rounded-2xl sm:rounded-full px-3.5 sm:px-4 py-2 text-center" style="--reveal-delay: 140ms;">
-        <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-3 gap-y-1.5">
+      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-3.5 mx-auto w-fit max-w-full bg-ivory/90 border border-olive/15 rounded-full px-4 py-2 text-center" style="--reveal-delay: 140ms;">
+        <div class="flex items-center justify-center gap-3">
           <span class="text-[9.5px] uppercase tracking-[0.2em] text-olive font-semibold whitespace-nowrap" id="countdown-dresscode-title">Dress Code</span>
-          <span aria-hidden="true" class="hidden sm:inline-block w-px h-3.5 bg-olive/20"></span>
-          <div id="countdown-dresscode-list" class="flex items-center justify-center gap-3 flex-wrap"></div>
+          <span aria-hidden="true" class="inline-block w-px h-4 bg-olive/20"></span>
+          <div id="countdown-dresscode-list" class="flex items-center justify-center gap-2.5"></div>
         </div>
       </div>
     </section>
@@ -1570,7 +1570,7 @@ Rất hân hạnh được đón tiếp!</p>
             const dot = document.createElement("span");
             dot.title = c.name;
             dot.setAttribute("aria-label", c.name);
-            dot.className = "w-4 h-4 rounded-full border border-ivory/50 shadow-[0_2px_6px_rgba(0,0,0,0.3)]";
+            dot.className = "w-5 h-5 rounded-full border border-ivory/50 shadow-[0_2px_6px_rgba(0,0,0,0.3)]";
             dot.style.backgroundColor = c.hex;
             desktopDcDots.appendChild(dot);
           });
@@ -1581,18 +1581,13 @@ Rất hân hạnh được đón tiếp!</p>
           if (cdDcTitle && dressCode.title) cdDcTitle.textContent = dressCode.title;
           cdDcList.innerHTML = "";
           dressCode.colors.forEach((c) => {
-            const item = document.createElement("div");
-            item.className = "inline-flex items-center gap-1.5";
             const swatch = document.createElement("span");
-            swatch.className = "w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full shrink-0 shadow-[0_1px_4px_rgba(36,38,32,0.12)]";
+            swatch.title = c.name;
+            swatch.setAttribute("aria-label", c.name);
+            swatch.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 shadow-[0_2px_6px_rgba(36,38,32,0.12)] ring-1 ring-ivory";
             swatch.style.backgroundColor = c.hex;
             swatch.style.border = `1px solid ${c.border || "#D6D3C4"}`;
-            const label = document.createElement("span");
-            label.className = "text-[10px] tracking-[0.06em] text-taupe whitespace-nowrap";
-            label.textContent = c.name;
-            item.appendChild(swatch);
-            item.appendChild(label);
-            cdDcList.appendChild(item);
+            cdDcList.appendChild(swatch);
           });
           cdDcCard.classList.remove("hidden");
         }
