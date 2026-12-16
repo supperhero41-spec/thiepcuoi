@@ -718,11 +718,11 @@ Rất hân hạnh được đón tiếp!</p>
       </p>
 
       <!-- Event-Specific Dress Code Pill (Shown only on /bao-hy) -->
-      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-3.5 mx-auto w-fit max-w-full bg-ivory/90 border border-olive/15 rounded-full px-4 py-2 text-center" style="--reveal-delay: 140ms;">
-        <div class="flex items-center justify-center gap-3">
-          <span class="text-[9.5px] uppercase tracking-[0.2em] text-olive font-semibold whitespace-nowrap" id="countdown-dresscode-title">Dress Code</span>
-          <span aria-hidden="true" class="inline-block w-px h-4 bg-olive/20"></span>
-          <div id="countdown-dresscode-list" class="flex items-center justify-center gap-2.5"></div>
+      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-4 mx-auto w-fit max-w-full bg-ivory/95 border border-olive/15 rounded-full px-5 sm:px-8 py-3 sm:py-3.5 text-center" style="--reveal-delay: 140ms;">
+        <div class="flex items-center justify-center gap-3.5 sm:gap-5">
+          <span class="text-[11px] sm:text-[12px] uppercase tracking-[0.22em] sm:tracking-[0.24em] text-olive font-semibold whitespace-nowrap" id="countdown-dresscode-title">Dress Code</span>
+          <span aria-hidden="true" class="inline-block w-px h-6 bg-olive/20"></span>
+          <div id="countdown-dresscode-list" class="flex items-center justify-center gap-2.5 sm:gap-3.5"></div>
         </div>
       </div>
     </section>
@@ -1584,7 +1584,7 @@ Rất hân hạnh được đón tiếp!</p>
             const swatch = document.createElement("span");
             swatch.title = c.name;
             swatch.setAttribute("aria-label", c.name);
-            swatch.className = "w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0 shadow-[0_2px_6px_rgba(36,38,32,0.12)] ring-1 ring-ivory";
+            swatch.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full shrink-0 shadow-[0_3px_8px_rgba(36,38,32,0.12)] ring-2 ring-ivory";
             swatch.style.backgroundColor = c.hex;
             swatch.style.border = `1px solid ${c.border || "#D6D3C4"}`;
             cdDcList.appendChild(swatch);
