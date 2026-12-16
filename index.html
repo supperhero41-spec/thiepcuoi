@@ -534,13 +534,13 @@
     </header>
 
     <!-- Desktop Editorial Sheet Top Strip -->
-    <div class="hidden lg:flex items-center justify-between px-9 pt-7 pb-4 border-b border-olive/12">
-      <p class="text-[10.5px] uppercase tracking-[0.26em] text-taupe">
-        Thiệp Mời Chính Thức <span class="mx-2 text-olive">•</span> <span data-bind="venueAddress">Hoài Nhơn Bắc, Gia Lai</span>
+    <div class="hidden lg:flex items-center justify-between gap-4 px-9 pt-7 pb-4 border-b border-olive/12">
+      <p class="min-w-0 truncate text-[10.5px] uppercase tracking-[0.18em] text-taupe">
+        <span data-bind="topStripTitle">Thiệp Mời Chính Thức</span><span class="mx-2 text-olive">•</span><span data-bind="topStripLocation">Hoài Nhơn Bắc, Gia Lai</span>
       </p>
       <a
         href="#rsvp"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream border border-olive/20 text-[10.5px] uppercase tracking-[0.18em] text-olive hover:bg-olive hover:text-ivory transition-colors"
+        class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cream border border-olive/20 text-[10.5px] uppercase tracking-[0.16em] text-olive hover:bg-olive hover:text-ivory transition-colors"
       >
         <span>Xác nhận tham dự</span>
       </a>
@@ -1255,6 +1255,8 @@
         calendarTitle: "Lễ Đính Hôn Kim Phụng & Công Trạng",
         envelopeTopLabel: "Lễ Đính Hôn",
         mastheadLabel: "Engagement Invitation",
+        topStripTitle: "Thiệp Mời Đính Hôn",
+        topStripLocation: "Hoài Nhơn Bắc, Gia Lai",
         envelopeDayNumber: "01",
         envelopeDate: "01 · 01 · 2027",
         envelopeVenueLine: "11:00 · Tư Gia Nhà Gái",
@@ -1294,6 +1296,8 @@
         calendarTitle: "Lễ Thành Hôn Công Trạng & Kim Phụng",
         envelopeTopLabel: "The Wedding",
         mastheadLabel: "Wedding Invitation",
+        topStripTitle: "Thiệp Mời Chính Thức",
+        topStripLocation: "Hoài Nhơn Bắc, Gia Lai",
         envelopeDayNumber: "09",
         envelopeDate: "09 · 01 · 2027",
         envelopeVenueLine: "11:00 · Sân Vận Động Phường Hoài Nhơn Bắc",
@@ -1333,6 +1337,8 @@
         calendarTitle: "Tiệc Báo Hỷ Công Trạng & Kim Phụng",
         envelopeTopLabel: "Lễ Báo Hỷ",
         mastheadLabel: "Wedding Reception",
+        topStripTitle: "Thiệp Mời Báo Hỷ",
+        topStripLocation: "KDL Tân Cảng, TP.HCM",
         envelopeDayNumber: "17",
         envelopeDate: "17 · 01 · 2027",
         envelopeVenueLine: "18:00 · Khu Du Lịch Tân Cảng",
@@ -1449,6 +1455,8 @@
         invitationMessage: WEDDING_CONFIG.invitationMessage,
         envelopeTopLabel: WEDDING_CONFIG.envelopeTopLabel || "The Wedding",
         mastheadLabel: WEDDING_CONFIG.mastheadLabel || "Wedding Invitation",
+        topStripTitle: WEDDING_CONFIG.topStripTitle || "Thiệp Mời Chính Thức",
+        topStripLocation: WEDDING_CONFIG.topStripLocation || WEDDING_CONFIG.city || WEDDING_CONFIG.venueAddress,
         envelopeDayNumber: WEDDING_CONFIG.envelopeDayNumber || "09",
         envelopeDate: WEDDING_CONFIG.envelopeDate || "09 · 01 · 2027",
         envelopeVenueLine: WEDDING_CONFIG.envelopeVenueLine || `11:00 · ${WEDDING_CONFIG.venueName}`,
