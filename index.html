@@ -405,7 +405,7 @@
   <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 origin-left scale-x-0 bg-gradient-to-r from-olive via-sage to-champagne pointer-events-none"></div>
 
   <!-- Split-Screen Desktop Shell (Mobile stays 100% single-column) -->
-  <div id="page-shell" class="lg:grid lg:grid-cols-[minmax(420px,44%)_1fr] xl:grid-cols-[minmax(480px,46%)_1fr] lg:min-h-screen">
+  <div id="page-shell" class="lg:grid lg:grid-cols-[minmax(360px,36%)_1fr] xl:grid-cols-[minmax(400px,38%)_1fr] lg:min-h-screen">
 
     <!-- ==================== DESKTOP LEFT STICKY EDITORIAL COVER ==================== -->
     <aside
@@ -425,28 +425,28 @@
       <div aria-hidden="true" class="absolute inset-5 rounded-[26px] border border-ivory/20 pointer-events-none"></div>
 
       <!-- Top Editorial Masthead -->
-      <div class="relative z-10 px-9 pt-9 flex items-center justify-between text-[10.5px] uppercase tracking-[0.28em] text-ivory/90">
+      <div class="relative z-10 px-7 xl:px-8 pt-8 flex items-center justify-between text-[10px] xl:text-[10.5px] uppercase tracking-[0.2em] xl:tracking-[0.25em] text-ivory/90">
         <span data-bind="mastheadLabel">Wedding Invitation</span>
         <span data-bind="monogram" class="font-serif text-[16px] tracking-[0.22em] text-ivory font-semibold">T &amp; P</span>
         <span data-bind="heroShortDate">09.01.2027</span>
       </div>
 
       <!-- Bottom Editorial Cover Details & Quick Navigation -->
-      <div class="relative z-10 px-9 pb-9">
-        <p class="hero-enter font-script text-[36px] xl:text-[42px] leading-none text-[#E6DFC5] mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]" style="--delay: 80ms;">Save the Date</p>
-        <h2 class="hero-enter font-serif text-[38px] xl:text-[46px] font-normal tracking-[0.02em] text-ivory leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" style="--delay: 160ms;">
+      <div class="relative z-10 px-7 xl:px-8 pb-8">
+        <p class="hero-enter font-script text-[32px] xl:text-[38px] leading-none text-[#E6DFC5] mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]" style="--delay: 80ms;">Save the Date</p>
+        <h2 class="hero-enter font-serif text-[30px] xl:text-[38px] 2xl:text-[44px] font-normal tracking-[0.02em] text-ivory leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" style="--delay: 160ms;">
           <span class="whitespace-nowrap" data-bind="primaryName">Công Trạng</span>
           <span class="italic font-light text-[#E6DFC5] mx-1">&amp;</span>
           <span class="whitespace-nowrap" data-bind="secondaryName">Kim Phụng</span>
         </h2>
-        <p class="hero-enter mt-2 text-[11px] uppercase tracking-[0.26em] text-ivory/90" style="--delay: 220ms;">
+        <p class="hero-enter mt-2 text-[10.5px] xl:text-[11px] uppercase tracking-[0.22em] xl:tracking-[0.25em] text-ivory/90" style="--delay: 220ms;">
           <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
           <span class="mx-2 text-[#E6DFC5]">•</span>
           <span data-bind="city">Gia Lai</span>
         </p>
 
         <!-- Frosted Personalized Guest Card -->
-        <div class="hero-enter mt-4 text-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-5 py-3.5 max-w-[420px] shadow-[0_10px_28px_rgba(0,0,0,0.22)]" style="--delay: 290ms;">
+        <div class="hero-enter mt-4 text-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-5 py-3.5 max-w-full xl:max-w-[400px] shadow-[0_10px_28px_rgba(0,0,0,0.22)]" style="--delay: 290ms;">
           <p class="text-[10px] uppercase tracking-[0.26em] text-[#E6DFC5]">Trân trọng kính mời</p>
           <p id="desktop-guest-name" class="mt-0.5 font-serif italic text-[24px] xl:text-[26px] text-ivory leading-snug break-words">
             Bạn &amp; Gia đình
@@ -454,22 +454,22 @@
         </div>
 
         <!-- Quick-Jump Navigation Bar -->
-        <nav aria-label="Điều hướng nhanh thiệp cưới" class="hero-enter mt-5 pt-4 border-t border-ivory/20 flex flex-wrap items-center gap-x-5 gap-y-2" style="--delay: 360ms;">
-          <a href="#story-quote" data-desktop-nav="story-quote" class="desktop-nav-link is-active text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lời ngỏ</a>
-          <a href="#families" data-desktop-nav="families" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Gia đình</a>
-          <a href="#countdown" data-desktop-nav="countdown" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lịch cưới</a>
-          <a href="#gallery" data-desktop-nav="gallery" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Album</a>
-          <a href="#rsvp" data-desktop-nav="rsvp" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Xác nhận</a>
-          <a href="#gift" data-desktop-nav="gift" class="desktop-nav-link text-[10.5px] uppercase tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Mừng cưới</a>
+        <nav aria-label="Điều hướng nhanh thiệp cưới" class="hero-enter mt-5 pt-4 border-t border-ivory/20 flex flex-wrap items-center gap-x-4 xl:gap-x-5 gap-y-2" style="--delay: 360ms;">
+          <a href="#story-quote" data-desktop-nav="story-quote" class="desktop-nav-link is-active text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lời ngỏ</a>
+          <a href="#families" data-desktop-nav="families" class="desktop-nav-link text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Gia đình</a>
+          <a href="#countdown" data-desktop-nav="countdown" class="desktop-nav-link text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Lịch cưới</a>
+          <a href="#gallery" data-desktop-nav="gallery" class="desktop-nav-link text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Album</a>
+          <a href="#rsvp" data-desktop-nav="rsvp" class="desktop-nav-link text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Xác nhận</a>
+          <a href="#gift" data-desktop-nav="gift" class="desktop-nav-link text-[10px] xl:text-[10.5px] uppercase tracking-[0.16em] xl:tracking-[0.2em] text-ivory/80 hover:text-ivory transition-colors relative pb-1">Mừng cưới</a>
         </nav>
       </div>
     </aside>
 
     <!-- ==================== RIGHT CONTENT COLUMN ==================== -->
-    <div id="desktop-content-col" class="lg:bg-stonebg lg:min-h-screen lg:px-8 xl:px-12 lg:py-8 lg:flex lg:justify-center lg:items-start">
+    <div id="desktop-content-col" class="lg:bg-stonebg lg:min-h-screen lg:px-6 xl:px-10 lg:py-7 lg:flex lg:justify-center lg:items-start">
 
       <!-- Centered Mobile-First Editorial Sheet (Expands gracefully on Desktop) -->
-      <main class="paper-sheet mx-auto w-full max-w-[540px] min-h-screen bg-ivory shadow-[0_0_60px_rgba(36,38,32,0.08)] sm:my-6 sm:rounded-[32px] sm:border sm:border-olive/10 lg:my-0 lg:max-w-[660px] xl:max-w-[700px] lg:shadow-[0_18px_60px_rgba(36,38,32,0.07)] relative overflow-x-clip">
+      <main class="paper-sheet mx-auto w-full max-w-[540px] min-h-screen bg-ivory shadow-[0_0_60px_rgba(36,38,32,0.08)] sm:my-6 sm:rounded-[32px] sm:border sm:border-olive/10 lg:my-0 lg:max-w-[760px] xl:max-w-[840px] lg:shadow-[0_18px_60px_rgba(36,38,32,0.07)] relative overflow-x-clip">
 
         <!-- ==================== 1. HERO SECTION (MOBILE & TABLET EDITORIAL COVER) ==================== -->
         <header id="hero" class="lg:hidden relative px-5 sm:px-6 pt-6 pb-8 text-center">
@@ -548,7 +548,7 @@
 
     <!-- ==================== 1B. POETIC CHAPTER INTERLUDE (EDITORIAL QUOTE) ==================== -->
     <section id="story-quote" class="scroll-mt-6 px-5 sm:px-6 lg:px-9 py-7 lg:py-9 bg-gradient-to-b from-ivory via-cream/65 to-ivory">
-      <div class="max-w-[430px] lg:max-w-[560px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5 lg:gap-7">
+      <div class="max-w-[430px] lg:max-w-[640px] mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-5 lg:gap-7">
         <div class="reveal-left shrink-0 w-28 lg:w-32 aspect-[2/3] bg-ivory border border-olive/20 p-1.5 rounded-t-[60px] rounded-b-[18px] shadow-[0_12px_28px_rgba(36,38,32,0.08)] rotate-[-2deg]">
           <img
             src="/assets/images/gallery-07.jpg?v=3"
