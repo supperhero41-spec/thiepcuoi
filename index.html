@@ -718,10 +718,10 @@ Rất hân hạnh được đón tiếp!</p>
       </p>
 
       <!-- Event-Specific Dress Code Card (Shown only on /bao-hy) -->
-      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-4 bg-ivory/95 border border-olive/15 rounded-[22px] px-4 sm:px-6 py-4 text-center" style="--reveal-delay: 140ms;">
-        <p class="text-[10px] uppercase tracking-[0.26em] text-olive font-semibold" id="countdown-dresscode-title">Dress Code</p>
-        <p class="mt-0.5 text-[12px] italic text-taupe" id="countdown-dresscode-subtitle">Gợi ý trang phục dự tiệc Báo Hỷ</p>
-        <div id="countdown-dresscode-list" class="mt-3 flex items-center justify-center gap-4 sm:gap-7 flex-wrap"></div>
+      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-3.5 mx-auto max-w-[320px] sm:max-w-[350px] bg-ivory/95 border border-olive/15 rounded-[20px] px-4 py-3 text-center" style="--reveal-delay: 140ms;">
+        <p class="text-[9.5px] uppercase tracking-[0.24em] text-olive font-semibold" id="countdown-dresscode-title">Dress Code</p>
+        <p class="mt-0.5 text-[11px] italic text-taupe" id="countdown-dresscode-subtitle">Gợi ý trang phục dự tiệc Báo Hỷ</p>
+        <div id="countdown-dresscode-list" class="mt-2.5 flex items-center justify-center gap-4 sm:gap-5 flex-wrap"></div>
       </div>
     </section>
 
@@ -1584,11 +1584,11 @@ Rất hân hạnh được đón tiếp!</p>
             const item = document.createElement("div");
             item.className = "flex flex-col items-center";
             const swatch = document.createElement("span");
-            swatch.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-[0_4px_12px_rgba(36,38,32,0.10)] ring-2 ring-ivory";
+            swatch.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-full shadow-[0_3px_8px_rgba(36,38,32,0.09)] ring-2 ring-ivory";
             swatch.style.backgroundColor = c.hex;
             swatch.style.border = `1px solid ${c.border || "#D6D3C4"}`;
             const label = document.createElement("span");
-            label.className = "mt-1.5 text-[10.5px] uppercase tracking-[0.14em] text-taupe whitespace-nowrap";
+            label.className = "mt-1 text-[9.5px] uppercase tracking-[0.12em] text-taupe whitespace-nowrap";
             label.textContent = c.name;
             item.appendChild(swatch);
             item.appendChild(label);
