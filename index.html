@@ -445,12 +445,18 @@
           <span data-bind="city">Gia Lai</span>
         </p>
 
-        <!-- Frosted Personalized Guest Card -->
-        <div class="hero-enter mt-4 text-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-5 py-3.5 max-w-full xl:max-w-[400px] shadow-[0_10px_28px_rgba(0,0,0,0.22)]" style="--delay: 290ms;">
-          <p class="text-[10px] uppercase tracking-[0.26em] text-[#E6DFC5]">Trân trọng kính mời</p>
-          <p id="desktop-guest-name" class="mt-0.5 font-serif italic text-[24px] xl:text-[26px] text-ivory leading-snug break-words">
-            Bạn &amp; Gia đình
-          </p>
+        <!-- Frosted Personalized Guest Card (+ Optional Dress Code for Báo Hỷ) -->
+        <div id="desktop-cover-card-row" class="hero-enter mt-4 flex items-stretch gap-2.5 max-w-full xl:max-w-[400px]" style="--delay: 290ms;">
+          <div class="flex-1 min-w-0 text-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+            <p class="text-[10px] uppercase tracking-[0.26em] text-[#E6DFC5]">Trân trọng kính mời</p>
+            <p id="desktop-guest-name" class="mt-0.5 font-serif italic text-[24px] xl:text-[26px] text-ivory leading-snug break-words">
+              Bạn &amp; Gia đình
+            </p>
+          </div>
+          <div id="desktop-dresscode-card" class="hidden shrink-0 flex-col items-center justify-center bg-[#1E2019]/55 backdrop-blur-md border border-ivory/25 rounded-2xl px-3.5 py-3 shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+            <p class="text-[9.5px] uppercase tracking-[0.24em] text-[#E6DFC5] whitespace-nowrap">Dress Code</p>
+            <div id="desktop-dresscode-dots" class="mt-2 flex items-center justify-center gap-2"></div>
+          </div>
         </div>
 
         <!-- Quick-Jump Navigation Bar -->
@@ -710,6 +716,13 @@ Rất hân hạnh được đón tiếp!</p>
       <p id="countdown-done" class="hidden mt-4 font-serif italic text-[20px] text-olive">
         Hôm nay là ngày trọng đại của chúng tôi! Hẹn gặp Quý khách tại buổi tiệc.
       </p>
+
+      <!-- Event-Specific Dress Code Card (Shown only on /bao-hy) -->
+      <div id="countdown-dresscode" class="hidden reveal-up soft-card mt-4 bg-ivory/95 border border-olive/15 rounded-[22px] px-4 sm:px-6 py-4 text-center" style="--reveal-delay: 140ms;">
+        <p class="text-[10px] uppercase tracking-[0.26em] text-olive font-semibold" id="countdown-dresscode-title">Dress Code</p>
+        <p class="mt-0.5 text-[12px] italic text-taupe" id="countdown-dresscode-subtitle">Gợi ý trang phục dự tiệc Báo Hỷ</p>
+        <div id="countdown-dresscode-list" class="mt-3 flex items-center justify-center gap-4 sm:gap-7 flex-wrap"></div>
+      </div>
     </section>
 
     <div class="section-divider px-6 my-4" aria-hidden="true">
@@ -1246,6 +1259,7 @@ Rất hân hạnh được đón tiếp!</p>
         eventLabel: "Đính hôn (01.01.2027)",
         brideFirst: true,
         defaultGiftSide: "bride",
+        dressCode: null,
         pageTitle: "Thiệp Mời Lễ Đính Hôn — Kim Phụng & Công Trạng | 01.01.2027",
         calendarTitle: "Lễ Đính Hôn Kim Phụng & Công Trạng",
         envelopeTopLabel: "Lễ Đính Hôn",
@@ -1287,6 +1301,7 @@ Rất hân hạnh được đón tiếp!</p>
         eventLabel: "Nhà trai (09.01.2027)",
         brideFirst: false,
         defaultGiftSide: "groom",
+        dressCode: null,
         pageTitle: "Thiệp Mời Cưới — Công Trạng & Kim Phụng | 09.01.2027",
         calendarTitle: "Lễ Thành Hôn Công Trạng & Kim Phụng",
         envelopeTopLabel: "The Wedding",
@@ -1328,6 +1343,16 @@ Rất hân hạnh được đón tiếp!</p>
         eventLabel: "Báo hỷ (17.01.2027)",
         brideFirst: false,
         defaultGiftSide: "groom",
+        dressCode: {
+          title: "Dress Code",
+          subtitle: "Gợi ý trang phục dự tiệc Báo Hỷ",
+          colors: [
+            { name: "Trắng", hex: "#FBFBF9", border: "#D6D3C4" },
+            { name: "Kem Be", hex: "#DCC7B5", border: "#CBB4A0" },
+            { name: "Xanh Bơ", hex: "#B3CEBE", border: "#98B8A5" },
+            { name: "Đen", hex: "#1A1A1A", border: "#3A3C36" }
+          ]
+        },
         pageTitle: "Thiệp Mời Lễ Báo Hỷ — Công Trạng & Kim Phụng | 17.01.2027",
         calendarTitle: "Tiệc Báo Hỷ Công Trạng & Kim Phụng",
         envelopeTopLabel: "Lễ Báo Hỷ",
@@ -1523,6 +1548,62 @@ Rất hân hạnh được đón tiếp!</p>
       // Maps & Google Calendar Links
       document.getElementById("btn-maps").href = WEDDING_CONFIG.mapsUrl;
       document.getElementById("btn-gcal").href = buildGoogleCalendarUrl();
+
+      // Event-specific Dress Code (only rendered when configured, e.g., /bao-hy)
+      const dressCode = WEDDING_CONFIG.dressCode;
+      const coverRow = document.getElementById("desktop-cover-card-row");
+      const desktopDcCard = document.getElementById("desktop-dresscode-card");
+      const desktopDcDots = document.getElementById("desktop-dresscode-dots");
+      const cdDcCard = document.getElementById("countdown-dresscode");
+      const cdDcTitle = document.getElementById("countdown-dresscode-title");
+      const cdDcSubtitle = document.getElementById("countdown-dresscode-subtitle");
+      const cdDcList = document.getElementById("countdown-dresscode-list");
+
+      if (dressCode && Array.isArray(dressCode.colors) && dressCode.colors.length) {
+        if (coverRow) {
+          coverRow.classList.remove("xl:max-w-[400px]");
+        }
+        if (desktopDcCard && desktopDcDots) {
+          desktopDcDots.innerHTML = "";
+          dressCode.colors.forEach((c) => {
+            const dot = document.createElement("span");
+            dot.title = c.name;
+            dot.setAttribute("aria-label", c.name);
+            dot.className = "w-5 h-5 rounded-full border border-ivory/50 shadow-[0_2px_6px_rgba(0,0,0,0.3)]";
+            dot.style.backgroundColor = c.hex;
+            desktopDcDots.appendChild(dot);
+          });
+          desktopDcCard.classList.remove("hidden");
+          desktopDcCard.classList.add("flex");
+        }
+        if (cdDcCard && cdDcList) {
+          if (cdDcTitle && dressCode.title) cdDcTitle.textContent = dressCode.title;
+          if (cdDcSubtitle && dressCode.subtitle) cdDcSubtitle.textContent = dressCode.subtitle;
+          cdDcList.innerHTML = "";
+          dressCode.colors.forEach((c) => {
+            const item = document.createElement("div");
+            item.className = "flex flex-col items-center";
+            const swatch = document.createElement("span");
+            swatch.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-[0_4px_12px_rgba(36,38,32,0.10)] ring-2 ring-ivory";
+            swatch.style.backgroundColor = c.hex;
+            swatch.style.border = `1px solid ${c.border || "#D6D3C4"}`;
+            const label = document.createElement("span");
+            label.className = "mt-1.5 text-[10.5px] uppercase tracking-[0.14em] text-taupe whitespace-nowrap";
+            label.textContent = c.name;
+            item.appendChild(swatch);
+            item.appendChild(label);
+            cdDcList.appendChild(item);
+          });
+          cdDcCard.classList.remove("hidden");
+        }
+      } else {
+        if (coverRow) coverRow.classList.add("xl:max-w-[400px]");
+        if (desktopDcCard) {
+          desktopDcCard.classList.add("hidden");
+          desktopDcCard.classList.remove("flex");
+        }
+        if (cdDcCard) cdDcCard.classList.add("hidden");
+      }
     }
 
     /* =========================================================================
