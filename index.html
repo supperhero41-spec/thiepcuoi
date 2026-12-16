@@ -877,7 +877,7 @@ Rất hân hạnh được đón tiếp!</p>
             <h3 class="mt-1 font-serif text-[23px] sm:text-[25px] text-charcoal leading-none">Lời Chúc Yêu Thương</h3>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span id="guestbook-count" class="whitespace-nowrap shrink-0 text-[11px] text-taupe bg-ivory border border-olive/15 px-2.5 py-1 rounded-full">3 lời chúc</span>
+            <span id="guestbook-count" class="whitespace-nowrap shrink-0 text-[11px] text-taupe bg-ivory border border-olive/15 px-2.5 py-1 rounded-full">0 lời chúc</span>
             <button
               id="btn-guestbook-view"
               type="button"
@@ -1213,12 +1213,8 @@ Rất hân hạnh được đón tiếp!</p>
         { src: "/assets/images/gallery-12.jpg?v=3", caption: "Khởi đầu hành trình hạnh phúc", layout: "portrait" }
       ],
 
-      // Lời chúc mẫu cho Sổ Lưu Bút (Dạng bưu thiếp)
-      starterWishes: [
-        { id: "starter-1", name: "Gia đình Bác Tư", wish: "Chúc hai cháu Công Trạng & Kim Phụng trăm năm hạnh phúc, thuận hòa và viên mãn!", tag: "Sẽ tham dự", date: "02.12.2026", likes: 12 },
-        { id: "starter-2", name: "Hội bạn thân Đại học", wish: "Cuối cùng ngày vui cũng tới! Chúc đôi bạn trẻ mãi giữ nụ cười rạng rỡ như hôm nay.", tag: "Sẽ tham dự", date: "03.12.2026", likes: 9 },
-        { id: "starter-3", name: "Chị Lan & Anh Tuấn", wish: "Gửi ngàn lời chúc phúc đến hai em, mong hành trình mới luôn ngập tràn yêu thương.", tag: "Gửi lời chúc", date: "03.12.2026", likes: 7 }
-      ],
+      // Sổ Lưu Bút hiển thị lời chúc thật từ khách mời (đồng bộ Google Sheets)
+      starterWishes: [],
 
       // Thông tin mừng cưới (Cập nhật tên ngân hàng, STK thật & thay ảnh qr-groom.png / qr-bride.png)
       bankInfo: {
@@ -1913,8 +1909,8 @@ Rất hân hạnh được đón tiếp!</p>
     /* =========================================================================
        6. RSVP SUBMISSION TO GOOGLE SHEETS + POSTCARD GUESTBOOK
        ========================================================================= */
-    const GUESTBOOK_STORAGE_KEY = "tp_wedding_guestbook_v1";
-    const GUESTBOOK_LIKES_KEY = "tp_wedding_guestbook_likes_v1";
+    const GUESTBOOK_STORAGE_KEY = "tp_wedding_guestbook_v2";
+    const GUESTBOOK_LIKES_KEY = "tp_wedding_guestbook_likes_v2";
     let guestbookExpanded = false;
     let remoteGuestbookEntries = [];
 
@@ -2126,6 +2122,7 @@ Rất hân hạnh được đón tiếp!</p>
     function renderGuestbook() {
       const listEl = document.getElementById("guestbook-list");
       const countEl = document.getElementById("guestbook-count");
+      const viewBtn = document.getElementById("btn-guestbook-view");
       const dotsEl = document.getElementById("gb-dots");
       const navEl = document.getElementById("guestbook-nav");
       if (!listEl) return;
@@ -2134,16 +2131,29 @@ Rất hân hạnh được đón tiếp!</p>
       const likesMap = loadGuestbookLikes();
       countEl.textContent = `${entries.length} lời chúc`;
 
+      listEl.innerHTML = "";
+      if (dotsEl) dotsEl.innerHTML = "";
+
+      if (entries.length === 0) {
+        listEl.className = "block";
+        if (navEl) navEl.classList.add("hidden");
+        if (viewBtn) viewBtn.classList.add("hidden");
+        const empty = document.createElement("div");
+        empty.className = "bg-ivory/90 border border-olive/15 rounded-[22px] px-5 py-7 text-center";
+        empty.innerHTML = '<p class="font-serif italic text-[18px] text-taupe">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc phúc tới cặp đôi nhé!</p>';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      if (viewBtn) viewBtn.classList.toggle("hidden", entries.length <= 1);
+
       listEl.className = guestbookExpanded
         ? "grid grid-cols-1 lg:grid-cols-2 gap-3.5"
         : "no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 scroll-smooth";
 
       if (navEl) {
-        navEl.classList.toggle("hidden", guestbookExpanded);
+        navEl.classList.toggle("hidden", guestbookExpanded || entries.length <= 1);
       }
-
-      listEl.innerHTML = "";
-      if (dotsEl) dotsEl.innerHTML = "";
 
       entries.forEach((entry, idx) => {
         const entryId = entry.id || `entry-${idx}`;
