@@ -435,9 +435,9 @@
       <div class="relative z-10 px-9 pb-9">
         <p class="hero-enter font-script text-[36px] xl:text-[42px] leading-none text-[#E6DFC5] mb-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]" style="--delay: 80ms;">Save the Date</p>
         <h2 class="hero-enter font-serif text-[38px] xl:text-[46px] font-normal tracking-[0.02em] text-ivory leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" style="--delay: 160ms;">
-          <span data-bind="primaryName">Công Trạng</span>
+          <span class="whitespace-nowrap" data-bind="primaryName">Công Trạng</span>
           <span class="italic font-light text-[#E6DFC5] mx-1">&amp;</span>
-          <span data-bind="secondaryName">Kim Phụng</span>
+          <span class="whitespace-nowrap" data-bind="secondaryName">Kim Phụng</span>
         </h2>
         <p class="hero-enter mt-2 text-[11px] uppercase tracking-[0.26em] text-ivory/90" style="--delay: 220ms;">
           <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
@@ -484,16 +484,16 @@
       <p class="hero-enter font-script text-[34px] leading-none text-olive mb-1.5" style="--delay: 100ms;">Save the Date</p>
 
       <!-- Couple Names -->
-      <h1 class="hero-enter font-serif text-[36px] sm:text-[43px] font-normal tracking-[0.02em] text-charcoal leading-[1.12]" style="--delay: 180ms;">
-        <span data-bind="primaryName">Công Trạng</span>
-        <span class="italic font-light text-champagne mx-1.5">&amp;</span>
-        <span data-bind="secondaryName">Kim Phụng</span>
+      <h1 class="hero-enter font-serif text-[clamp(26px,7.6vw,42px)] font-normal tracking-[0.015em] text-charcoal leading-[1.12] whitespace-nowrap" style="--delay: 180ms;">
+        <span class="whitespace-nowrap" data-bind="primaryName">Công Trạng</span>
+        <span class="italic font-light text-champagne mx-1 sm:mx-1.5">&amp;</span>
+        <span class="whitespace-nowrap" data-bind="secondaryName">Kim Phụng</span>
       </h1>
 
-      <p class="hero-enter mt-2.5 text-[11px] uppercase tracking-[0.26em] text-taupe" style="--delay: 240ms;">
-        <span data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
-        <span class="mx-2 text-olive">•</span>
-        <span data-bind="city">Gia Lai</span>
+      <p class="hero-enter mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-taupe" style="--delay: 240ms;">
+        <span class="whitespace-nowrap" data-bind="weddingDateDisplay">Thứ Bảy · 09 . 01 . 2027</span>
+        <span class="text-olive" aria-hidden="true">•</span>
+        <span class="whitespace-nowrap" data-bind="city">Gia Lai</span>
       </p>
 
       <!-- Editorial Arch Portrait Frame with Scroll Parallax -->
@@ -665,9 +665,8 @@
         </div>
       </div>
 
-      <p class="reveal-up mt-5 max-w-[430px] lg:max-w-[520px] mx-auto text-[13.5px] leading-[1.75] text-taupe font-light" style="--reveal-delay: 120ms;" data-bind="invitationMessage">
-        Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!
-      </p>
+      <p class="reveal-up mt-5 max-w-[430px] lg:max-w-[520px] mx-auto text-[13.5px] leading-[1.75] text-taupe font-light whitespace-pre-line" style="--reveal-delay: 120ms;" data-bind="invitationMessage">Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi.
+Rất hân hạnh được đón tiếp!</p>
     </section>
 
     <!-- ==================== 3. LỊCH THÁNG KOREAN EDITORIAL & ĐỒNG HỒ ĐẾM NGƯỢC ==================== -->
@@ -872,18 +871,18 @@
 
       <!-- Digital Guestbook Postcard Deck (Sổ Lưu Bút Lời Chúc) -->
       <div id="guestbook-section" class="reveal-up mt-8 pt-6 border-t border-olive/15" style="--reveal-delay: 120ms;">
-        <div class="flex items-end justify-between gap-3 mb-3.5">
-          <div>
+        <div class="flex flex-wrap sm:flex-nowrap items-end justify-between gap-x-3 gap-y-2.5 mb-3.5">
+          <div class="min-w-0">
             <p class="text-[10.5px] uppercase tracking-[0.26em] text-olive font-semibold">Sổ Lưu Bút</p>
-            <h3 class="mt-1 font-serif text-[25px] text-charcoal leading-none">Lời Chúc Yêu Thương</h3>
+            <h3 class="mt-1 font-serif text-[23px] sm:text-[25px] text-charcoal leading-none">Lời Chúc Yêu Thương</h3>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="guestbook-count" class="text-[11px] text-taupe bg-ivory border border-olive/15 px-2.5 py-1 rounded-full">3 lời chúc</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="guestbook-count" class="whitespace-nowrap shrink-0 text-[11px] text-taupe bg-ivory border border-olive/15 px-2.5 py-1 rounded-full">3 lời chúc</span>
             <button
               id="btn-guestbook-view"
               type="button"
               aria-expanded="false"
-              class="text-[11px] uppercase tracking-[0.14em] text-olive hover:text-charcoal border border-olive/25 bg-ivory px-3 py-1 rounded-full transition-colors"
+              class="whitespace-nowrap shrink-0 text-[11px] uppercase tracking-[0.14em] text-olive hover:text-charcoal border border-olive/25 bg-ivory px-3 py-1 rounded-full transition-colors"
             >
               Xem tất cả
             </button>
@@ -1166,7 +1165,7 @@
 
       // Lời ngỏ & Thông tin hai gia đình (Theo thiệp chính thức)
       invitationMessage:
-        "Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Rất hân hạnh được đón tiếp!",
+        "Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi.\nRất hân hạnh được đón tiếp!",
       families: {
         groom: {
           father: "Ông Nguyễn Anh Triêm",
@@ -2169,7 +2168,7 @@
         const stamp = document.createElement("span");
         stamp.setAttribute("aria-hidden", "true");
         stamp.className = "absolute top-3.5 right-4 text-[9px] uppercase tracking-[0.2em] text-olive/55 bg-cream/85 border border-olive/15 px-2.5 py-0.5 rounded-full font-serif";
-        stamp.textContent = "T&P · 09.01";
+        stamp.textContent = `T&P · ${(WEDDING_CONFIG.heroShortDate || "09.01.2027").slice(0, 5)}`;
         card.appendChild(stamp);
 
         // Header: Avatar + Name + Tag
